@@ -6,7 +6,11 @@ to it over its 5 V serial port using an ESP32-C6 module (Wi-Fi or Thread, chosen
 **Design state:** schematic and board complete at version 0.4.0, not yet ordered (see the title
 block, the `ESP105 v…` silkscreen, and [ORDER_LOG.md](ORDER_LOG.md) for what has been built; the
 latest boards made are 0.3.0). What changed since 0.3.0 is under
-[Changes from 0.3.0 to 0.4.0](#changes-from-030-to-040). ERC 0, DRC 0 errors, schematic parity 0. Board 41.8 × 37.6 mm, 2 layers, ESP32-C6-WROOM-1-N8 with its antenna
+[Changes from 0.3.0 to 0.4.0](#changes-from-030-to-040). The schematic is now ahead of the board:
+it adds a second CN105 port for an MHK2 thermostat, switches CN105 back to a 5-pin JST PA
+header and moves both ports to TXU0202 level translators (see [Changes since 0.4.0](#changes-since-040-not-yet-a-version)), and the layout for that
+is still to do. ERC 0; DRC 0 errors, but schematic parity reports the new parts until they are
+placed. The rest of this paragraph describes the 0.4.0 board. Board 41.8 × 37.6 mm, 2 layers, ESP32-C6-WROOM-1-N8 with its antenna
 overhanging the top edge, Grove socket for the CN105 cable and USB-C both on the bottom edge, four M2.5 holes. The
 LCSC numbers in the BOM were checked against JLCPCB's parts database. Board versions are semver;
 the git tag is `v<version>` (the early tags `v0.1` and `v0.2` mean 0.1.0 and 0.2.0). A version is
@@ -21,7 +25,7 @@ tagged when it is set, whether or not it has been ordered.
 | `cn105.kicad_pro` | The project. Double-click this to open KiCad. Contains JLCPCB-friendly design rules and two net classes (Default 0.25 mm tracks, Power 0.5 mm). |
 | `cn105.kicad_sch` | The schematic. Complete, ERC 0. Its title block carries the board version and date. |
 | `cn105.kicad_pcb` | The board: 41.8 × 37.6 mm, 2 layers, fully routed, GND pours on both layers. DRC 0 errors. Its title block rev/date feed the `ESP105 v${REVISION}` and `${ISSUE_DATE}` silkscreen texts on the back. |
-| `cn105.kicad_sym`, `sym-lib-table` | Project symbol library: the ESP32-C6-WROOM-1 symbol (KiCad 10 does not ship one), derived from the MINI-1 symbol with the WROOM pin numbers. |
+| `cn105.kicad_sym`, `sym-lib-table` | Project symbol library: the ESP32-C6-WROOM-1 symbol (KiCad 10 does not ship one), derived from the MINI-1 symbol with the WROOM pin numbers, and the TXU0202 level translator (also missing from KiCad 10). |
 | `cn105.pretty/`, `fp-lib-table` | Project footprint library: the Grove HY2.0-4P right-angle SMD socket (drawn from the Megastar ZX-HY2.0-4PWT drawing), Espressif's official ESP32-C6-WROOM-1 footprint, and project copies of the HRO USB-C and TS-1187A switch footprints with working 3D models. The JST PA header footprints (CN105 header through 0.2.0) and the ESP32-C6-MINI-1 footprint from 0.1.0 are kept for reference. Don't delete `fp-lib-table`. |
 | `cn105.3dshapes/` | 3D models not shipped with KiCad: Espressif's `ESP32-C6-WROOM-1.step` (and the 0.1.0 `ESP32-C6-MINI-1.step`) and plain-box placeholders for the Grove socket and the JST PA headers (from `tools/models.py`). The USB-C uses KiCad's GCT USB4105 model and the switches KiCad's Alps SKRK model, both near-identical parts. |
 | `BOM.csv` | Human-readable parts list with LCSC numbers and the reason for each part. The JLCPCB-format BOM is generated, see below. |
@@ -31,24 +35,41 @@ tagged when it is set, whether or not it has been ordered.
 
 ## How the circuit works (read this with the schematic open)
 
-**CN105 interface.** The board carries a 4-pin Grove (HY2.0) socket, reference CN105, and connects
-to the heat pump's CN105 port with a CN105-to-Grove cable wired as on
-[serin-labs.com/wiring.html](https://serin-labs.com/wiring.html): JST PAP-05V-S on the heat pump
-end, Grove HY2.0-4P on ours, four conductors, the 12 V position left empty.
+**CN105 interface.** The board carries a 5-pin JST PA header (S05B-PASK-2), reference CN105, the
+same part as the heat pump's own CN105 socket, and connects to it with a straight CN105-to-CN105
+cable: JST PAP-05V-S housings on both ends, all five pins, pin 1 to pin 1. (Boards 0.3.0 and
+0.4.0 have a 4-pin Grove socket instead and use the Serin CN105-to-Grove cable, which leaves out
+the 12 V pin; see the changes sections.)
 
-| Grove pin | Wire | CN105 pin | Signal | Used for |
-|---|---|---|---|---|
-| 1 | black | 2 | GND | Ground |
-| 2 | red | 3 | 5 V | Powers the whole board |
-| 3 | white | 4 | TX from the heat pump (5 V logic) | Goes through R2/R3 (10k/15k), which divides 5 V to 3.0 V, then into ESP IO7 (UART RX) |
-| 4 | yellow | 5 | RX into the heat pump | Driven by U3, a 74AHCT1G125 buffer powered from 5 V, through R13 (100 Ω), so the heat pump gets a real 5 V signal. U3's input is ESP IO6 (UART TX). R6 holds that line high while the ESP is still booting so the heat pump never sees garbage. |
+| CN105 pin | Signal | Used for |
+|---|---|---|
+| 1 | 12 V | Nothing on this board; passed straight through to pin 1 of the thermostat port |
+| 2 | GND | Ground |
+| 3 | 5 V | Powers the whole board, and pin 3 of the thermostat port |
+| 4 | TX from the heat pump (5 V logic) | Goes through R2 (1k) into U4's B2 input; U4 (TXU0202) translates it to 3.3 V on ESP IO7 (UART RX) |
+| 5 | RX into the heat pump | Driven by U4's other channel from ESP IO6 (UART TX), through R13 (100 Ω), so the heat pump gets a real 5 V signal. R6 holds IO6 high while the ESP is still booting so the heat pump never sees garbage. |
 
-D4, a dual TVS diode at the socket, clamps ESD on pins 3 and 4. The cable is wired straight
-through, pin for pin; the UART crossover (heat pump TX into ESP RX
-and back) is built into the numbering. Grove pin 1 is at the end marked "1" on the silkscreen,
-the left end when you look into the socket opening from the board edge with the latch window up.
-CN105 pin 1 (12 V) stays unconnected in the cable. Verify the CN105 pinout on **your** unit with a
-meter before plugging anything in.
+U4 is a TI TXU0202: a two-channel level translator with one channel each way, Schmitt-trigger
+inputs and push-pull outputs. Its A side runs from +3V3 and its B side from `5V_CN105`, the heat
+pump's own 5 V, so when the heat pump is off U4's outputs switch off and a board running from USB
+never pushes current into an unpowered unit. R18 (100k) holds `5V_CN105` at 0 V when nothing is
+plugged into CN105, so that rail never floats. OE is tied to +3V3 (always on). C9 decouples the A
+side and C6 the B side. Its inputs have weak internal pull-downs, which R6 overrides on the TX
+line. (Boards 0.3.0 and 0.4.0 use a 74AHCT1G125 buffer from `+5V` and a 10k/15k divider instead.)
+
+D4, a dual TVS diode at the header, clamps ESD on pins 4 and 5. The cable is wired straight
+through, pin for pin; the UART crossover (heat pump TX into ESP RX and back) is built into the
+numbering. Verify the CN105 pinout on **your** unit with a meter before plugging anything in.
+
+**Thermostat port.** J2 (TSTAT) is a second JST PA header with the same pinout, for the receiver
+of an MHK2 wireless thermostat (MIFH2), whose own cable then plugs into this board instead of the
+heat pump. On this port the board plays the heat pump, so the data pins are mirrored: pin 4 is
+driven by U5 (a second TXU0202, wired like U4, with input IO19, idle pull-up R14 and series
+resistor R17) and pin 5 comes back through R15 (1k) and U5's other channel to IO20. C10 and C8
+decouple U5. D5 clamps ESD on both. Pins 1 (12 V) and 3
+(5 V) pass straight through from CN105, so the receiver gets the same supply it would get from the
+heat pump. The firmware runs a second UART on IO19/IO20 (2400 baud, 8E1) and forwards packets
+between the two ports, the way a Kumo Cloud Wireless Interface 2 passes an MHK2 through.
 
 **ESP32-C6 module.** U1 (ESP32-C6-WROOM-1-N8, 8 MB flash) with its decoupling C4 (22 µF) and C5
 (100 nF) at the 3V3 pin, the EN reset circuit (R1, C1, button RESET), the BOOT button on IO9, and
@@ -56,7 +77,7 @@ three 0805 status LEDs: green PWR (R7 1k, IO23, net LED_PWR), red HEAT (R8 330 �
 LED_HEAT) and blue COOL (R9 330 Ω, IO21, net LED_COOL). The resistor values give the three LEDs
 similar brightness at 3.3 V (green about 50 mcd, red and blue 25–30 mcd); green and red are JLCPCB
 basic parts, the blue is extended because JLCPCB stocks no basic blue 0805. UART1 is on IO6/IO7 for
-the heat pump. UART0 goes to J1, a 3-pin header on the back that is not fitted (TX, RX, GND, for a
+the heat pump, and the thermostat port needs a second UART on IO19 (TX) / IO20 (RX). UART0 goes to J1, a 3-pin header on the back that is not fitted (TX, RX, GND, for a
 3.3 V USB-serial adapter); the console is the module's USB-Serial-JTAG over the USB-C port.
 Of the strapping pins, IO9 is the BOOT button and both IO9 and IO8 carry 10k pull-ups (R12, R11) so
 boot mode never depends on the weak internal pull-ups; the rest are left unconnected. The LEDs,
@@ -66,7 +87,7 @@ silkscreen instead of their reference designator.
 **USB-C.** Wired for USB 2.0 only: D+/D- go straight to the C6's native USB pins (IO13/IO12, module
 pads 14/13), so no USB-UART chip is needed. The receptacle's two D+ pads and two D- pads are
 bridged on the board, as the USB-C spec requires. R4/R5 (5.1k) on CC1/CC2 tell a USB-C charger or
-laptop we want 5 V. U4 (SRV05-4, a 4-channel TVS array with pins 1+6 and 3+4 paired on the board)
+laptop we want 5 V. U3 (SRV05-4, a 4-channel TVS array with pins 1+6 and 3+4 paired on the board)
 clamps ESD on D+, D- and VBUS, since the port lives in a damp metal box and gets plugged into by
 hand. The VBUS pins are net `5V_USB_IN`; F1, a resettable fuse, feeds `5V_USB` from it.
 
@@ -106,15 +127,15 @@ from it.
 
 **Rules already set** (File → Board Setup): 0.2 mm clearance, 0.15 mm minimum track, 0.5 mm vias
 with 0.3 mm holes, matching JLCPCB's cheap 2-layer process. Net class `Power` covers `+5V`,
-`+3V3`, `GND`, `5V_USB`, `5V_USB_IN` and `5V_CN105` and makes those tracks 0.5 mm
+`+3V3`, `GND`, `5V_USB`, `5V_USB_IN`, `5V_CN105` and `12V_CN105` and makes those tracks 0.5 mm
 automatically; everything else is 0.25 mm.
 
 **Antenna keep-out.** The 6 mm antenna section of the WROOM-1 (the end away from the pins) hangs
 over the top edge. No copper, tracks, vias or parts under it on either layer, and Espressif asks
 for no metal, including the enclosure, within about 15 mm of that end.
 
-**Placement rules that matter.** C5 and C6 (100 nF) stay tight against the module 3V3 pin and
-U3's VCC pin; C2/C3 at U2; C1, C4 and C7 are relaxed. D3 goes next to the Grove socket with a
+**Placement rules that matter.** C5 (100 nF) stays tight against the module 3V3 pin, and C6/C9
+(C8/C10 for U5) against U4's VCCB/VCCA pins; C2/C3 at U2; C1, C4 and C7 are relaxed. D3 goes next to the CN105 connector with a
 short ground return. D1 and R10 can sit anywhere on their nets. The USB D+/D- pair runs side by
 side; a via or two and a few millimetres of length mismatch are fine at USB full speed. Both
 connectors are placed so their openings are flush with the bottom board edge: the Grove footprint
@@ -180,12 +201,22 @@ force Standard assembly, and which extended parts carry a loading fee.
 
 ## Firmware
 
+Neither firmware drives the thermostat port yet. The mUART project's ESPHome component
+(`mitsubishi_itp`, [muart-group.github.io](https://muart-group.github.io/user/configuration/thermostat))
+proxies an MHK2 on a second UART (`uart_thermostat`, here IO19 TX / IO20 RX, 2400 baud, even
+parity) and forwards most packets unchanged.
+
 Two firmwares live in [`../software/`](../software/): ESPHome over Wi-Fi in `software/wifi/` and
 Matter over Thread in `software/matter/`, each with build and flashing steps. The pins both rely
 on: UART TX GPIO6 and RX GPIO7, LEDs PWR GPIO23 / HEAT GPIO22 / COOL GPIO21 (high is
 on), BOOT on GPIO9, console on the USB-C port.
 
 ## Bring-up checklist
+
+Written for the 0.3.0 and 0.4.0 boards (Grove socket, Serin cable). On later boards step 4
+checks the straight CN105 cable instead: pin 2 to GND, pin 3 to Q1 pin 3, pin 1 to J2 pin 1.
+Step 3 also differs on later boards: their TXU0202 translators run from the heat pump's 5 V, so on
+USB power alone CN105 pin 5 reads about 0 V; check it once the heat pump is connected (step 5).
 
 1. Power from USB only. Measure +3V3 on C3: expect 3.25–3.35 V. The module should enumerate as a
    USB serial/JTAG device on the Mac (`ls /dev/cu.usb*`).
@@ -206,6 +237,66 @@ on), BOOT on GPIO9, console on the USB-C port.
    battery powered or you use a USB isolator. USB ties the heat pump's control ground to the
    PC's earth through this board, and the two are not guaranteed to agree. Flash on the bench,
    then install; use OTA afterwards.
+
+## Changes since 0.4.0 (not yet a version)
+
+These are in the schematic only. The next version bump turns this section into "Changes from
+0.4.0 to <version>".
+
+### Circuit
+
+- **Renumbered U parts.** The heat pump's translator is now U4 (was U3, the 74AHCT1G125) and the
+  USB ESD array is now U3 (was U4), so U1 is the module, U2 the regulator, U3 the USB protection
+  and U4/U5 the two TXU0202 translators side by side. The 0.4.0 and earlier sections below keep
+  the old numbers. In the PCB editor, `F8` carries the new numbers over by symbol link.
+- **Second CN105 port, J2 (TSTAT), for an MHK2 receiver.** A copy of the heat pump interface with
+  the data pins mirrored: U5 (TXU0202, wired like the new U4 below) drives J2 pin 4
+  (`TSTAT_RX_5V`) from IO19 (`TSTAT_ESP_TX`, module pad 17) through R17 (100 Ω), with R14 (10k)
+  holding IO19 high during boot. J2 pin 5 (`TSTAT_TX_5V`) comes back through R15 (1k) and U5 to
+  IO20 (`TSTAT_ESP_RX`, pad 18). C10 and C8 (100 nF) decouple U5's two sides. D5 (ESD5V0AP)
+  clamps both data pins. J2 pins 1 and 3 are the heat pump's 12 V and 5 V, passed straight
+  through.
+- **Level translators: U4 and U5 are TI TXU0202DCUR** (VSSOP-8, 2.3 × 2 mm, 0.5 mm pitch, LCSC
+  C5186957, extended, 10,601 in stock at JLCPCB on 2026-11-27, about $0.74). Each replaces a
+  74AHCT1G125 buffer (C7484) and a 10k/15k divider. One channel goes each way, with Schmitt-trigger
+  inputs and push-pull outputs (±12 mA at 5 V). The A side is `+3V3` and the B side `5V_CN105`
+  (not `+5V`), so with the heat pump off the outputs switch off (they do below 100 mV on either
+  supply) instead of driving an unpowered unit from USB power; OE is tied to `+3V3`.
+  - R2 and R15 are now 1k (C21190, basic) in series with the B2 inputs; R3 and R16 are gone.
+  - C6 and C8 now decouple `5V_CN105` (the B sides); new C9 and C10 (100 nF, C14663) decouple
+    `+3V3` (the A sides).
+  - R18 (100k, C25803, basic) from `5V_CN105` to GND, so the B supply sits at a defined 0 V
+    when the heat pump is unplugged instead of floating on D3's leakage. It draws about 50 µA
+    from the heat pump while running.
+  - R6 and R14 stay: TXU inputs have weak internal pull-downs, so a floating ESP TX during boot
+    would otherwise send the heat pump a break.
+  - Side effect: on USB power alone, with no heat pump, both ports are switched off, so the UART
+    lines can't be checked on the bench without the heat pump's 5 V (or a bench 5 V on
+    `5V_CN105`).
+  - Same number of extended parts as before (C5186957 replaces C7484), so no new loading fee.
+- **CN105 is a 5-pin JST PA header again** (JST S05B-PASK-2(LF)(SN), LCSC C489718, extended,
+  4,786 in stock at JLCPCB on 2026-11-27), replacing the Grove socket. The Grove cable leaves out
+  the heat pump's 12 V pin, and the thermostat port has to pass it on. Pins 2–5 keep their
+  connections; pin 1 is the new `12V_CN105` net, which only goes to J2 pin 1. The heat pump now
+  needs a straight 5-wire CN105-to-CN105 cable instead of the Serin cable, and the Grove pin-1
+  question goes away.
+- The ESP pins for the heat pump are unchanged, so the existing firmware still works with the
+  thermostat port left empty.
+
+### Layout (still to do)
+
+- Press `F8`. CN105's footprint changes from the Grove socket to
+  `cn105:JST_PA_S05B-PASK-2_1x05_P2.00mm_Horizontal` and U4's from SOT-23-5 to
+  `Package_SO:VSSOP-8_2.3x2mm_P0.5mm` (let it replace both). J2, U5, C8, C9, C10, R14, R15, R17,
+  R18 and D5 come in, and R3 goes (delete it if F8 doesn't). U4's pads all change, so re-route it.
+- Two side-entry JST PA headers (about 12 mm wide and 8 mm deep each) and the USB-C may not all
+  fit on the bottom edge; J2 can go on a side edge. Keep each opening flush with its edge.
+- Route `12V_CN105` from CN105 pin 1 to J2 pin 1 as a power track. It is already in the `Power`
+  net class, so it gets 0.5 mm.
+- D5 right at J2 with a short ground return, R17 next to U5. Each TXU0202 gets its two 100 nF
+  caps right at its VCCA (pin 3) and VCCB (pin 7): C9/C6 for U4, C10/C8 for U5.
+- `5V_CN105` now also goes to U4 and U5 pin 7 (VCCB), not only to Q1. R18 can go anywhere on
+  that net.
 
 ## Changes from 0.3.0 to 0.4.0
 
@@ -259,8 +350,17 @@ firmware needs no change: no ESP pin moved.
 
 ## Things I assumed that you should double-check
 
+- **MHK2 receiver supply.** Nothing published says whether the MIFH2 receiver runs from CN105's
+  12 V pin, its 5 V pin or both, so the thermostat port passes both through unchanged. With a
+  receiver connected, the heat pump powers this board and the receiver together. Mitsubishi warns
+  that some indoor units cannot power a Wireless Interface 2 and an MHK1 at once, so watch for
+  resets when both are plugged in.
+- **Thermostat pin roles.** The mUART docs say the thermostat's TX/RX are swapped relative to the
+  heat pump (pin 4 to the ESP's TX, pin 5 to its RX); J2 is wired that way. A schedule on the
+  thermostat still sends commands that override Home Assistant's.
+
 - CN105 pin order (12V, GND, 5V, TX, RX) and which end is pin 1 on your unit's socket.
-- The Grove socket footprint was drawn from the Megastar ZX-HY2.0-4PWT drawing. Pin 1 was taken
+- (0.3.0 and 0.4.0 only.) The Grove socket footprint was drawn from the Megastar ZX-HY2.0-4PWT drawing. Pin 1 was taken
   to be the left end with the opening toward you and the latch window up, the JST PH convention
   the HY2.0 family copies and the numbering the Serin page uses (pin 1 = black GND). M5Stack's
   NanoC6 schematic numbers the same socket the other way (GND = pin 4), and Megastar's drawing
@@ -268,7 +368,7 @@ firmware needs no change: no ESP pin moved.
   the heat pump's GND lands on U3's output, its 5 V on the R2/R3 divider, its TX on the
   `5V_CN105` input and its RX on GND: the board gets no power and nothing works. The fix is a
   cable with the Grove end re-pinned in reverse order, not a new board.
-- U3 must be an **AHCT** part. AHC or LVC in the same package will not translate 3.3 V → 5 V reliably.
+- (0.3.0 and 0.4.0 only.) U3 must be an **AHCT** part. AHC or LVC in the same package will not translate 3.3 V → 5 V reliably.
 - The heat pump's 5 V pin can supply a few hundred mA on most units. C7 (100 µF on +5V near Q1 and U2)
   is there to ride through Wi-Fi transmit peaks; if you still see resets during Wi-Fi activity,
   the supply is the suspect.

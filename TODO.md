@@ -1,23 +1,33 @@
 # To do
 
-Open work as of 2026-11-26. Board 0.3.0 (tag `v0.3.0`) is ordered and not yet received. Board 0.4.0 (R13, D4, F1, J1; see "Changes from 0.3.0 to 0.4.0" in `hardware/README.md`) is laid out, committed and tagged `v0.4.0`, but not ordered.
+Open work as of 2026-11-26. Board 0.3.0 (tag `v0.3.0`) is ordered and not yet received. Board 0.4.0 (R13, D4, F1, J1; see "Changes from 0.3.0 to 0.4.0" in `hardware/README.md`) is laid out, committed and tagged `v0.4.0`, but not ordered. Since then the schematic has a second CN105 port for an MHK2 thermostat and TXU0202 level translators on both ports (section 1); the board does not have them yet.
 
-## 1. Before the next order
+## 1. Thermostat port (MHK2 proxy) and TXU0202 translators
 
-- **Version number:** 0.4.0 is set and tagged. Use the `/order` skill (`.claude/skills/order/SKILL.md`). It finds no design changes since `v0.4.0` and orders it as is. Any design change made before ordering (such as the rotation fix in `export_jlcpcb.py` below) makes it run `/bump-version` (`.claude/skills/bump-version/SKILL.md`) first, which would give 0.4.1.
+The schematic, BOM and `hardware/README.md` ("Changes since 0.4.0") have it; ERC 0. Still to do:
+
+1. **Layout (hands-on, in the PCB editor).** Press `F8` and let it replace CN105's footprint (Grove socket → JST PA S05B-PASK-2) and the heat pump translator's (SOT-23-5 → VSSOP-8, every pad changes). The U parts are renumbered too (translators U4/U5, USB ESD array U3); F8 carries that over. R3 goes. Place J2 (TSTAT), U5, C8, C9, C10, R14, R15, R17, R18 and D5, and route them plus the new U3. The README's "Layout (still to do)" list has the placement notes; the two JST headers plus the USB-C may not all fit on the bottom edge.
+2. **Cable.** The heat pump now needs a straight 5-wire CN105-to-CN105 cable (JST PAP-05V-S both ends) instead of the Serin Grove cable.
+3. **Firmware.** Neither firmware drives the thermostat port. The ESPHome route is the mUART component `mitsubishi_itp` with `uart_thermostat` on IO19 (TX) / IO20 (RX), 2400 baud, even parity; it replaces the echavet CN105 component the Wi-Fi firmware uses now. The Matter firmware would need its own forwarding.
+4. **Bench testing without the heat pump:** the TXU0202 B sides run from `5V_CN105`, so on USB power alone both ports are switched off. To scope the UARTs on the bench, feed 5 V into `5V_CN105` (CN105 pin 3) as well.
+5. **Unknown:** whether the MHK2 receiver draws from the 12 V or the 5 V pin. Both are passed through; check the receiver's current draw on the bench once boards exist.
+
+## 2. Before the next order
+
+- **Version number:** 0.4.0 is set and tagged, but the thermostat port changes the schematic and (once laid out) the copper. The `/order` skill (`.claude/skills/order/SKILL.md`) will therefore run `/bump-version` (`.claude/skills/bump-version/SKILL.md`) first, which proposes 0.5.0. Ordering 0.4.0 as it is would mean checking out `v0.4.0`.
 - **Rotations in the placement file:** JLCPCB's engineers had to correct 10 parts on the 0.3.0 order: Q1, U3, U4, PWR1, COOL1, HEAT1, C5, R6, BOOT1 and RESET1.
   - JLCPCB's zero rotation is 180° off from KiCad's for these packages:
     - SOT-23 (Q1)
-    - SOT-23-5 (U3)
-    - SOT-23-6 (U4)
+    - SOT-23-5 (U3 on 0.3.0: the 74AHCT1G125, gone from later boards; U2 is also SOT-23-5 but was not flagged)
+    - SOT-23-6 (U4 on 0.3.0: the SRV05-4, now U3)
     - KENTO 0805 LEDs (`LED0805-R-RD`)
   - The NationStar red LED (`LED0805-RD`) numbers its pads the same way KiCad does.
-  - `hardware/tools/export_jlcpcb.py` applies no rotation corrections yet. Add them, check each part against EasyEDA's pad numbering, and include the new D4 (also SOT-23) and F1.
+  - `hardware/tools/export_jlcpcb.py` applies no rotation corrections yet. Add them, check each part against EasyEDA's pad numbering, and include the new D4 and D5 (also SOT-23), F1 and the TXU0202s U4/U5 (VSSOP-8).
   - EasyEDA footprint data: `https://easyeda.com/api/products/<LCSC>/components?version=6.5.42`. It needs a browser User-Agent. Pads are the `PAD~` lines in `dataStr.shape`, in units of 10 mil.
 - **Extended parts:** D4 and F1 are extended parts at JLCPCB, so each adds a loading fee. Check stock with `hardware/tools/jlc_stock.py`.
 - **J1:** it is marked DNP, so it stays out of the BOM and placement file. Check that it does.
 
-## 2. When the 0.3.0 boards arrive
+## 3. When the 0.3.0 boards arrive
 
 - Work through the bring-up checklist in `hardware/README.md`. Step 4 checks the Serin cable's orientation: cavity 2 (black) must beep to GND, and cavity 3 (red) must beep to Q1 pin 3. Do this before connecting to the heat pump.
 - **Grove pin 1 orientation is unconfirmed.** It follows the Serin page's numbering, while M5Stack's NanoC6 schematic numbers the socket the other way round. If step 4 shows it mirrored:
@@ -35,7 +45,7 @@ Open work as of 2026-11-26. Board 0.3.0 (tag `v0.3.0`) is ordered and not yet re
 - Check whether Wi-Fi transmit peaks reset the board when it runs from the heat pump's 5 V. C7 is there to prevent that.
 - Try the Matter-over-Thread firmware in `software/matter/` on a board: commissioning, Thread attach, then the heat pump link. Its README lists what is untested ("Not done yet").
 
-## 3. Later / optional
+## 4. Later / optional
 
 - Thread firmware is still an open question; the hardware supports both Wi-Fi and Thread.
 - Conformal-coat the assembled board (mask the two connectors) before installing it next to the coil.

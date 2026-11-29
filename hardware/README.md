@@ -3,15 +3,15 @@
 A small board that plugs into the CN105 port of a Mitsubishi mini-split, is powered by it, and talks
 to it over its 5 V serial port using an ESP32-C6 module (Wi-Fi or Thread, chosen in firmware).
 
-**Design state:** schematic and board complete at version 0.4.0, not yet ordered (see the title
-block, the `ESP105 v…` silkscreen, and [ORDER_LOG.md](ORDER_LOG.md) for what has been built; the
-latest boards made are 0.3.0). What changed since 0.3.0 is under
-[Changes from 0.3.0 to 0.4.0](#changes-from-030-to-040). The schematic is now ahead of the board:
-it adds a second CN105 port for an MHK2 thermostat, switches CN105 back to a 5-pin JST PA
-header and moves both ports to TXU0202 level translators (see [Changes since 0.4.0](#changes-since-040-not-yet-a-version)), and the layout for that
-is still to do. ERC 0; DRC 0 errors, but schematic parity reports the new parts until they are
-placed. The rest of this paragraph describes the 0.4.0 board. Board 41.8 × 37.6 mm, 2 layers, ESP32-C6-WROOM-1-N8 with its antenna
-overhanging the top edge, Grove socket for the CN105 cable and USB-C both on the bottom edge, four M2.5 holes. The
+**Design state:** version 0.5.0 (set 2026-11-29, tag `v0.5.0`), schematic and board complete,
+not yet ordered (see the title block, the `ESP105 v…` silkscreen, and [ORDER_LOG.md](ORDER_LOG.md)
+for what has been built; the latest boards made are 0.3.0). What changed since 0.4.0 is under
+[Changes from 0.4.0 to 0.5.0](#changes-from-040-to-050): a second CN105 port (TSTAT) for an MHK2
+thermostat, a 5-pin JST PA header for the heat pump again, TXU0202 level translators on both ports,
+an RGB status LED and moved UART pins. ERC 0; DRC 0 errors with schematic parity. Board 41.8 × 37.6 mm
+with 3 mm rounded corners, 2 layers, ESP32-C6-WROOM-1-N8 with its antenna overhanging the top edge,
+the heat pump header (HVAC) on the right edge, the thermostat header (TSTAT) on the left edge,
+USB-C on the bottom edge, four M2.5 holes. The
 LCSC numbers in the BOM were checked against JLCPCB's parts database. Board versions are semver;
 the git tag is `v<version>` (the early tags `v0.1` and `v0.2` mean 0.1.0 and 0.2.0). A version is
 tagged when it is set, whether or not it has been ordered.
@@ -148,12 +148,12 @@ for no metal, including the enclosure, within about 15 mm of that end.
 **Placement rules that matter.** C5 (100 nF) stays tight against the module 3V3 pin, and C6/C9
 (C8/C10 for U5) against U4's VCCB/VCCA pins; C2/C3 at U2; C1, C4 and C7 are relaxed. D3 goes next to HVAC with a
 short ground return. D1 and R10 can sit anywhere on their nets. The USB D+/D- pair runs side by
-side; a via or two and a few millimetres of length mismatch are fine at USB full speed. Both
-connectors are placed so their openings are flush with the bottom board edge: the Grove footprint
-origin is the centre of its pad pattern (JLCPCB's reference point for the part, 3.85 mm in front
-of the pin row) and the housing front is 5.45 mm from it (anchor pads stop at 5.15 mm so they keep
-the 0.3 mm copper-to-edge clearance with a flush face), the USB-C origin is JLCPCB's reference point for the part (1.57 mm behind the shell centre) and
-the shell front is 5.22 mm from it.
+side; a via or two and a few millimetres of length mismatch are fine at USB full speed. Each
+connector's opening is at its board edge: HVAC flush with the right edge, TSTAT 0.15 mm past the
+left edge, and the USB-C shell 0.10 mm past the bottom edge (its origin is JLCPCB's reference point
+for the part, 1.57 mm behind the shell centre, and the shell front is 5.22 mm from it). The two JST
+PA footprints share a bottom line, so keep them aligned if either moves. (0.3.0 and 0.4.0 had the
+Grove socket on the bottom edge instead.)
 
 **Footprint origins must match JLCPCB's.** JLC places a part at the origin of *its* footprint
 (EasyEDA's), which is the centre of the pad pattern for connectors. The CPL reports our footprint
@@ -163,8 +163,9 @@ socket and the USB-C both had this before 2026-11-23. Check a new footprint agai
 the origin, units of 10 mil) before trusting the placement preview.
 
 **Checks.** `Inspect → Design Rules Checker` with schematic parity on. Expect 0 errors, 0
-unconnected, and four `silk_edge_clearance` warnings where the connector and antenna outlines cross
-the board edge. A "thermal relief connection incomplete" error means a GND pad is boxed in by
+unconnected, eleven `silk_edge_clearance` warnings where the outlines of USB-C1, the module's
+antenna, HVAC, TSTAT and J1 (on the back) cross the board edge, and one `lib_footprint_mismatch` for
+U5, whose pin-1 marker was moved to clear the TSTAT label. A "thermal relief connection incomplete" error means a GND pad is boxed in by
 tracks: draw a short GND track from the pad to the nearest GND via. From the shell:
 
 ```bash
@@ -201,7 +202,8 @@ for F.Cu, B.Cu, both masks, both silkscreens, F.Paste, Edge.Cuts, plus Excellon 
 field on every part. The BOM's Comment column is the LCSC code, so JLC's matcher cannot confuse a
 part with a similarly named one. Mounting holes are skipped. Through-hole parts are reported at the
 centre of their pin pattern, which is what JLC's preview expects (the 0.2.0 CN105 header needed
-this; the Grove socket is SMD).
+this, and so do the JST PA headers HVAC and TSTAT from 0.5.0; the Grove socket on 0.3.0 and 0.4.0
+is SMD).
 
 ```bash
 python3 tools/jlc_stock.py production/cn105-bom-jlcpcb.csv
@@ -219,9 +221,9 @@ parity) and forwards most packets unchanged.
 
 Two firmwares live in [`../software/`](../software/): ESPHome over Wi-Fi in `software/wifi/` and
 Matter over Thread in `software/matter/`, each with build and flashing steps. The pins both rely
-on: UART TX GPIO6 and RX GPIO7 (boards up to 0.4.0; the next board moves them to TX GPIO19 and
+on: UART TX GPIO6 and RX GPIO7 (boards up to 0.4.0; 0.5.0 moves them to TX GPIO19 and
 RX GPIO18, which the firmware does not handle yet), LEDs PWR GPIO23 / HEAT GPIO22 / COOL GPIO21 (high is
-on; the next board moves PWR to GPIO7 and replaces HEAT and COOL with an RGB LED on GPIO16 red /
+on; 0.5.0 moves PWR to GPIO7 and replaces HEAT and COOL with an RGB LED on GPIO16 red /
 GPIO3 green / GPIO2 blue, on when low, also not handled yet), BOOT on GPIO9, console on the USB-C port.
 
 ## Bring-up checklist
@@ -251,10 +253,9 @@ USB power alone HVAC pin 5 reads about 0 V; check it once the heat pump is conne
    PC's earth through this board, and the two are not guaranteed to agree. Flash on the bench,
    then install; use OTA afterwards.
 
-## Changes since 0.4.0 (not yet a version)
+## Changes from 0.4.0 to 0.5.0
 
-These are in the schematic only. The next version bump turns this section into "Changes from
-0.4.0 to <version>".
+Set on 2026-11-29 (tag `v0.5.0`); not ordered yet.
 
 ### Circuit
 
@@ -336,9 +337,9 @@ These are in the schematic only. The next version bump turns this section into "
   (not `+5V`), so with the heat pump off the outputs switch off (they do below 100 mV on either
   supply) instead of driving an unpowered unit from USB power; OE is tied to `+3V3`.
   - R2 and R15 are now 1k (C21190, basic) in series with the B2 inputs; R3 and R16 are gone.
-  - C6 and C8 now decouple `5V_HVAC` (the B sides); new C9 and C10 (100 nF, C14663) decouple
+  - C6 and C8 now decouple `5V_HVAC` (the B sides); new C9 and C10 (100 nF) decouple
     `+3V3` (the A sides).
-  - R18 (100k, C25803, basic) from `5V_HVAC` to GND, so the B supply sits at a defined 0 V
+  - R18 (100k, 0402, C25741, basic) from `5V_HVAC` to GND, so the B supply sits at a defined 0 V
     when the heat pump is unplugged instead of floating on D3's leakage. It draws about 50 µA
     from the heat pump while running.
   - R6 and R14 stay: TXU inputs have weak internal pull-downs, so a floating ESP TX during boot
@@ -353,31 +354,34 @@ These are in the schematic only. The next version bump turns this section into "
   connections; pin 1 is the new `12V_HVAC` net, which only goes to TSTAT pin 1. The heat pump now
   needs a straight 5-wire CN105-to-CN105 cable instead of the Serin cable, and the Grove pin-1
   question goes away.
-- The ESP pins for the heat pump are unchanged, so the existing firmware still works with the
-  thermostat port left empty.
 
-### Layout (still to do)
+### Layout
 
-- HEAT1 and COOL1 go away (delete their footprints if `F8` leaves them) and MODE comes in:
-  place it where the two LEDs were, with R8, R19 and R9 (0402) close by.
-- `F8` also swaps RESET and BOOT to the smaller switch footprint (two pads instead of four), and
-  ten more resistors and six capacitors to 0402 (see the Circuit list); touch up the
-  tracks to them, and keep C5, C6/C9 and C8/C10 tight against their supply pins. Its pads are small (0.45 mm wide), so neck its `+3V3` track down to 0.25 mm at the pad.
-- Press `F8`. HVAC's footprint changes from the Grove socket to
-  `cn105:JST_PA_S05B-PASK-2_1x05_P2.00mm_Horizontal` and U4's from SOT-23-5 to
-  `Package_SO:VSSOP-8_2.3x2mm_P0.5mm` (let it replace both). TSTAT, U5, C8, C9, C10, R14, R15, R17,
-  R18 and D5 come in, and R3 goes (delete it if F8 doesn't). U4's pads all change, so re-route it.
-- Two side-entry JST PA headers (about 12 mm wide and 8 mm deep each) and the USB-C may not all
-  fit on the bottom edge; TSTAT can go on a side edge. Keep each opening flush with its edge.
-- Route `12V_HVAC` from HVAC pin 1 to TSTAT pin 1 as a power track. It is already in the `Power`
-  net class, so it gets 0.5 mm.
-- D5 right at TSTAT with a short ground return, R17 next to U5. Each TXU0202 gets its two 100 nF
-  caps right at its VCCA (pin 3) and VCCB (pin 7): C9/C6 for U4, C10/C8 for U5.
-- `5V_HVAC` now also goes to U4 and U5 pin 7 (VCCB), not only to Q1. R18 can go anywhere on
-  that net.
-- R20 and R21 (10k, 0402) are new: R20 from `HVAC_TX_5V` (HVAC pin 4) and R21 from `TSTAT_TX_5V`
-  (TSTAT pin 5) to `5V_HVAC`. Place each near its header pin or its 1k series resistor (R2, R15);
-  either side of D4/D5 is fine.
+- **Outline:** still 41.8 × 37.6 mm, 2 layers, with the same four M2.5 holes and GND zones on both
+  sides, but the corners are now rounded to 3 mm (was a plain rectangle). The module and its
+  antenna overhang are where they were.
+- **Connectors:** the heat pump header HVAC (JST PA, was the Grove socket on the bottom edge) is on
+  the right edge with its opening flush, and the thermostat header TSTAT is on the left edge
+  (opening 0.15 mm past the edge). Their footprints are aligned at the bottom (y 137.46). USB-C
+  stays on the bottom edge, 3.1 mm further right than on 0.4.0, its face still 0.10 mm past the
+  edge. J1 (not fitted) moved along the back's right edge to between H2 and HVAC.
+- **Placement:** U4 sits by HVAC with D4, R2, R13, R20 and its caps C9 (1.5 mm from VCCA) and C6
+  (1.4 mm from VCCB); U5 sits on the left by TSTAT with C10 and C8, and D5, R15, R17 and R21 sit
+  between it and the header. MODE with R8, R19 and R9 is in the top-right corner; RESET and BOOT
+  flank the module. The power parts (U2, Q1, D1, D3, C2, C3, C7, F1, R10, R18) are in the bottom
+  middle. U3, R4 and R5 sit at the USB-C.
+- **Routing:** 308 track segments and 45 vias (34 of them GND stitching), against 216 and 43 on
+  0.4.0. `12V_HVAC` runs between the two headers as a 0.5 mm power track. The power tracks neck
+  to 0.25 mm at the TXU0202 pads.
+- **Design rules:** clearance lowered from 0.2 mm to 0.15 mm (board minimum and both net classes)
+  so the TXU0202's 0.5 mm-pitch pads, 0.15 mm apart, pass DRC; within JLCPCB's 2-layer process.
+- **Silkscreen:** front text is now 0.8 mm with a 0.15 mm stroke, which is also the board default.
+  HVAC, TSTAT, RESET, BOOT and MODE print their reference as a label; PWR1, USB-C1 and U1 print
+  their value. U5's pin-1 marker is moved 0.7 mm right to clear the TSTAT label, so DRC flags U5 as
+  differing from the library; updating U5 from the library would put the marker back.
+- **Checks:** ERC 0; DRC 0 errors, 0 unconnected, schematic parity clean. The remaining warnings
+  are silkscreen outlines clipped by the board edge (USB-C1, U1's antenna, HVAC, TSTAT, J1) and
+  the U5 library difference.
 
 ## Changes from 0.3.0 to 0.4.0
 

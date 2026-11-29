@@ -1,20 +1,19 @@
 # To do
 
-Open work as of 2026-11-26. Board 0.3.0 (tag `v0.3.0`) is ordered and not yet received. Board 0.4.0 (R13, D4, F1, J1; see "Changes from 0.3.0 to 0.4.0" in `hardware/README.md`) is laid out, committed and tagged `v0.4.0`, but not ordered. Since then the schematic has a second CN105 port for an MHK2 thermostat and TXU0202 level translators on both ports (section 1); the board does not have them yet.
+Open work as of 2026-11-29. Board 0.3.0 (tag `v0.3.0`) is ordered and not yet received. Board 0.4.0 (R13, D4, F1, J1; see "Changes from 0.3.0 to 0.4.0" in `hardware/README.md`) is tagged `v0.4.0` and was never ordered. Board 0.5.0 (thermostat port, TXU0202 translators on both ports, RGB LED, moved UART pins; see "Changes from 0.4.0 to 0.5.0") is laid out, committed and tagged `v0.5.0`, but not ordered.
 
 ## 1. Thermostat port (MHK2 proxy) and TXU0202 translators
 
-The schematic, BOM and `hardware/README.md` ("Changes since 0.4.0") have it; ERC 0. Still to do:
+Board 0.5.0 has it, laid out and checked (`hardware/README.md`, "Changes from 0.4.0 to 0.5.0"). Still to do:
 
-1. **Layout (hands-on, in the PCB editor).** Press `F8` and let it replace HVAC's (was CN105) footprint (Grove socket → JST PA S05B-PASK-2) and the heat pump translator's (SOT-23-5 → VSSOP-8, every pad changes). The U parts are renumbered too (translators U4/U5, USB ESD array U3); F8 carries that over. R3 goes. Place TSTAT (was J2), U5, C8, C9, C10, R14, R15, R17, R18, D5 and the new pull-ups R20/R21, and route them plus the new U3. HEAT1 and COOL1 are replaced by the RGB LED MODE plus R19 (R8 and R9 change value). The README's "Layout (still to do)" list has the placement notes; the two JST headers plus the USB-C may not all fit on the bottom edge.
-2. **Cable.** The heat pump now needs a straight 5-wire CN105-to-CN105 cable (JST PAP-05V-S both ends) instead of the Serin Grove cable.
-3. **Firmware.** The next board moves the heat pump UART to TX GPIO19 / RX GPIO18 (0.3.0 and 0.4.0: TX GPIO6 / RX GPIO7), and replaces the HEAT/COOL LEDs (GPIO22/21, on when high) with an RGB LED on GPIO16 red / GPIO3 green / GPIO2 blue, on when low, and moves the PWR LED from GPIO23 to GPIO7. J1 moves to GPIO21 (TX) / GPIO20 (RX), so a J1 log needs its own `uart` there (ESPHome: `rgb` light on three inverted `ledc` outputs). So both firmwares need a per-board pin and LED setting (an ESPHome substitution; a build option in `software/matter/main/board.h`) before they run on it. Neither firmware drives the thermostat port. The ESPHome route is the mUART component `mitsubishi_itp` with `uart_thermostat` on IO10 (TX) / IO11 (RX), 2400 baud, even parity; it replaces the echavet CN105 component the Wi-Fi firmware uses now. The Matter firmware would need its own forwarding.
-4. **Bench testing without the heat pump:** the TXU0202 B sides run from `5V_HVAC`, so on USB power alone both ports are switched off. To scope the UARTs on the bench, feed 5 V into `5V_HVAC` (HVAC pin 3) as well.
-5. **Unknown:** whether the MHK2 receiver draws from the 12 V or the 5 V pin. Both are passed through; check the receiver's current draw on the bench once boards exist.
+1. **Cable.** The heat pump now needs a straight 5-wire CN105-to-CN105 cable (JST PAP-05V-S both ends) instead of the Serin Grove cable.
+2. **Firmware.** Board 0.5.0 moves the heat pump UART to TX GPIO19 / RX GPIO18 (0.3.0 and 0.4.0: TX GPIO6 / RX GPIO7), and replaces the HEAT/COOL LEDs (GPIO22/21, on when high) with an RGB LED on GPIO16 red / GPIO3 green / GPIO2 blue, on when low, and moves the PWR LED from GPIO23 to GPIO7. J1 moves to GPIO21 (TX) / GPIO20 (RX), so a J1 log needs its own `uart` there (ESPHome: `rgb` light on three inverted `ledc` outputs). So both firmwares need a per-board pin and LED setting (an ESPHome substitution; a build option in `software/matter/main/board.h`) before they run on it. Neither firmware drives the thermostat port. The ESPHome route is the mUART component `mitsubishi_itp` with `uart_thermostat` on IO10 (TX) / IO11 (RX), 2400 baud, even parity; it replaces the echavet CN105 component the Wi-Fi firmware uses now. The Matter firmware would need its own forwarding.
+3. **Bench testing without the heat pump:** the TXU0202 B sides run from `5V_HVAC`, so on USB power alone both ports are switched off. To scope the UARTs on the bench, feed 5 V into `5V_HVAC` (HVAC pin 3) as well.
+4. **Unknown:** whether the MHK2 receiver draws from the 12 V or the 5 V pin. Both are passed through; check the receiver's current draw on the bench once boards exist.
 
 ## 2. Before the next order
 
-- **Version number:** 0.4.0 is set and tagged, but the thermostat port changes the schematic and (once laid out) the copper. The `/order` skill (`.claude/skills/order/SKILL.md`) will therefore run `/bump-version` (`.claude/skills/bump-version/SKILL.md`) first, which proposes 0.5.0. Ordering 0.4.0 as it is would mean checking out `v0.4.0`.
+- **Version number:** 0.5.0 is set and tagged (`v0.5.0`). The `/order` skill (`.claude/skills/order/SKILL.md`) orders it as it is if the design files haven't changed since the tag; any later design change makes it run `/bump-version` (`.claude/skills/bump-version/SKILL.md`) first.
 - **Rotations in the placement file:** JLCPCB's engineers had to correct 10 parts on the 0.3.0 order: Q1, U3, U4, PWR1, COOL1, HEAT1, C5, R6, BOOT1 and RESET1.
   - JLCPCB's zero rotation is 180° off from KiCad's for these packages:
     - SOT-23 (Q1)

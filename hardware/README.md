@@ -26,7 +26,7 @@ tagged when it is set, whether or not it has been ordered.
 | `cn105.kicad_sch` | The schematic. Complete, ERC 0. Its title block carries the board version and date. |
 | `cn105.kicad_pcb` | The board: 41.8 × 37.6 mm, 2 layers, fully routed, GND pours on both layers. DRC 0 errors. Its title block rev/date feed the `ESP105 v${REVISION}` and `${ISSUE_DATE}` silkscreen texts on the back. |
 | `cn105.kicad_sym`, `sym-lib-table` | Project symbol library: the ESP32-C6-WROOM-1 symbol (KiCad 10 does not ship one), derived from the MINI-1 symbol with the WROOM pin numbers, and the TXU0202 level translator (also missing from KiCad 10). |
-| `cn105.pretty/`, `fp-lib-table` | Project footprint library: the Grove HY2.0-4P right-angle SMD socket (drawn from the Megastar ZX-HY2.0-4PWT drawing), Espressif's official ESP32-C6-WROOM-1 footprint, and project copies of the HRO USB-C and TS-1187A switch footprints with working 3D models. The JST PA header footprints (CN105 header through 0.2.0) and the ESP32-C6-MINI-1 footprint from 0.1.0 are kept for reference. Don't delete `fp-lib-table`. |
+| `cn105.pretty/`, `fp-lib-table` | Project footprint library: the Grove HY2.0-4P right-angle SMD socket (drawn from the Megastar ZX-HY2.0-4PWT drawing), Espressif's official ESP32-C6-WROOM-1 footprint, project copies of the HRO USB-C and TS-1187A switch footprints with working 3D models, and footprints for the TS-1088 switch and the XL-1615RGBC RGB LED (the LED has no 3D model). The JST PA header footprints (CN105 header through 0.2.0) and the ESP32-C6-MINI-1 footprint from 0.1.0 are kept for reference. Don't delete `fp-lib-table`. |
 | `cn105.3dshapes/` | 3D models not shipped with KiCad: Espressif's `ESP32-C6-WROOM-1.step` (and the 0.1.0 `ESP32-C6-MINI-1.step`) and plain-box placeholders for the Grove socket and the JST PA headers (from `tools/models.py`). The USB-C uses KiCad's GCT USB4105 model and the switches KiCad's Alps SKRK model, both near-identical parts. |
 | `BOM.csv` | Human-readable parts list with LCSC numbers and the reason for each part. The JLCPCB-format BOM is generated, see below. |
 | `cn105-board-3d.png` | Render of the board, regenerated with `kicad-cli pcb render` after board changes. |
@@ -35,7 +35,7 @@ tagged when it is set, whether or not it has been ordered.
 
 ## How the circuit works (read this with the schematic open)
 
-**CN105 interface.** The board carries a 5-pin JST PA header (S05B-PASK-2), reference CN105, the
+**CN105 interface.** The board carries a 5-pin JST PA header (S05B-PASK-2), reference HVAC1, the
 same part as the heat pump's own CN105 socket, and connects to it with a straight CN105-to-CN105
 cable: JST PAP-05V-S housings on both ends, all five pins, pin 1 to pin 1. (Boards 0.3.0 and
 0.4.0 have a 4-pin Grove socket instead and use the Serin CN105-to-Grove cable, which leaves out
@@ -46,13 +46,13 @@ the 12 V pin; see the changes sections.)
 | 1 | 12 V | Nothing on this board; passed straight through to pin 1 of the thermostat port |
 | 2 | GND | Ground |
 | 3 | 5 V | Powers the whole board, and pin 3 of the thermostat port |
-| 4 | TX from the heat pump (5 V logic) | Goes through R2 (1k) into U4's B2 input; U4 (TXU0202) translates it to 3.3 V on ESP IO7 (UART RX) |
-| 5 | RX into the heat pump | Driven by U4's other channel from ESP IO6 (UART TX), through R13 (100 Ω), so the heat pump gets a real 5 V signal. R6 holds IO6 high while the ESP is still booting so the heat pump never sees garbage. |
+| 4 | TX from the heat pump (5 V logic) | Goes through R2 (1k) into U4's B2 input; U4 (TXU0202) translates it to 3.3 V on ESP IO18 (UART RX, net `HVAC_RX`) |
+| 5 | RX into the heat pump | Driven by U4's other channel from ESP IO19 (UART TX, net `HVAC_TX`), through R13 (100 Ω), so the heat pump gets a real 5 V signal. R6 holds IO19 high while the ESP is still booting so the heat pump never sees garbage. |
 
 U4 is a TI TXU0202: a two-channel level translator with one channel each way, Schmitt-trigger
-inputs and push-pull outputs. Its A side runs from +3V3 and its B side from `5V_CN105`, the heat
+inputs and push-pull outputs. Its A side runs from +3V3 and its B side from `5V_HVAC`, the heat
 pump's own 5 V, so when the heat pump is off U4's outputs switch off and a board running from USB
-never pushes current into an unpowered unit. R18 (100k) holds `5V_CN105` at 0 V when nothing is
+never pushes current into an unpowered unit. R18 (100k) holds `5V_HVAC` at 0 V when nothing is
 plugged into CN105, so that rail never floats. OE is tied to +3V3 (always on). C9 decouples the A
 side and C6 the B side. Its inputs have weak internal pull-downs, which R6 overrides on the TX
 line. (Boards 0.3.0 and 0.4.0 use a 74AHCT1G125 buffer from `+5V` and a 10k/15k divider instead.)
@@ -61,27 +61,35 @@ D4, a dual TVS diode at the header, clamps ESD on pins 4 and 5. The cable is wir
 through, pin for pin; the UART crossover (heat pump TX into ESP RX and back) is built into the
 numbering. Verify the CN105 pinout on **your** unit with a meter before plugging anything in.
 
-**Thermostat port.** J2 (TSTAT) is a second JST PA header with the same pinout, for the receiver
+**Thermostat port.** TSTAT1 is a second JST PA header with the same pinout, for the receiver
 of an MHK2 wireless thermostat (MIFH2), whose own cable then plugs into this board instead of the
 heat pump. On this port the board plays the heat pump, so the data pins are mirrored: pin 4 is
-driven by U5 (a second TXU0202, wired like U4, with input IO19, idle pull-up R14 and series
-resistor R17) and pin 5 comes back through R15 (1k) and U5's other channel to IO20. C10 and C8
+driven by U5 (a second TXU0202, wired like U4, with input IO10 (`TSTAT_TX`), idle pull-up R14 and
+series resistor R17) and pin 5 comes back through R15 (1k) and U5's other channel to IO11
+(`TSTAT_RX`). C10 and C8
 decouple U5. D5 clamps ESD on both. Pins 1 (12 V) and 3
 (5 V) pass straight through from CN105, so the receiver gets the same supply it would get from the
-heat pump. The firmware runs a second UART on IO19/IO20 (2400 baud, 8E1) and forwards packets
+heat pump. The firmware runs a second UART on IO10 (TX) / IO11 (RX) (2400 baud, 8E1) and forwards packets
 between the two ports, the way a Kumo Cloud Wireless Interface 2 passes an MHK2 through.
 
 **ESP32-C6 module.** U1 (ESP32-C6-WROOM-1-N8, 8 MB flash) with its decoupling C4 (22 µF) and C5
 (100 nF) at the 3V3 pin, the EN reset circuit (R1, C1, button RESET), the BOOT button on IO9, and
-three 0805 status LEDs: green PWR (R7 1k, IO23, net LED_PWR), red HEAT (R8 330 Ω, IO22, net
-LED_HEAT) and blue COOL (R9 330 Ω, IO21, net LED_COOL). The resistor values give the three LEDs
-similar brightness at 3.3 V (green about 50 mcd, red and blue 25–30 mcd); green and red are JLCPCB
-basic parts, the blue is extended because JLCPCB stocks no basic blue 0805. UART1 is on IO6/IO7 for
-the heat pump, and the thermostat port needs a second UART on IO19 (TX) / IO20 (RX). UART0 goes to J1, a 3-pin header on the back that is not fitted (TX, RX, GND, for a
-3.3 V USB-serial adapter); the console is the module's USB-Serial-JTAG over the USB-C port.
+two status LEDs: green PWR (0805, R7 1k, IO7, net LED_PWR, on when high) and MODE, a 1.6 × 1.5 mm
+common-anode RGB LED (MODE1, XINGLIGHT XL-1615RGBC-RF) with its anode on +3V3 and each cathode
+through its own resistor to a GPIO: red R8 220 Ω to IO16 (`LED_RED`), green R19 680 Ω to IO3
+(`LED_GREEN`), blue R9 100 Ω to IO2 (`LED_BLUE`). A colour is on when its GPIO is **low**, and
+PWM on all three mixes any colour. The resistors cap the currents at about 6, 1 and 5 mA, which
+should give each colour roughly 30–80 mcd, close to the PWR LED. The green and blue dies need
+2.6–3.4 V at 20 mA, so at 3.3 V their brightness varies more from part to part; the firmware can
+trim each channel. (Boards up to 0.4.0 have separate red HEAT and blue COOL 0805 LEDs on IO22 and
+IO21, active high.) UART1 is on IO19 (TX) / IO18 (RX) for
+the heat pump (moved from IO6/IO7 after 0.4.0, see below), and the thermostat port needs a second UART on IO10 (TX) / IO11 (RX). Module pads 16–19 run heat pump RX, heat pump TX, J1 RX (IO20), J1 TX (IO21) in order; pads 25–27 are red (IO16, the module's TXD0 pin), green (IO3) and blue (IO2); pads 11 and 12 are thermostat TX and RX, and pad 7 (IO7) is PWR. J1 is a 3-pin header on the back that is not fitted (TX, RX, GND, for a
+3.3 V USB-serial adapter), wired to IO21 (TX) / IO20 (RX), so it only carries a UART the firmware
+routes there; the console, the ROM boot messages and flashing all use the module's USB-Serial-JTAG
+over the USB-C port. The ROM also prints its boot messages on IO16, so the red LED flickers briefly at reset.
 Of the strapping pins, IO9 is the BOOT button and both IO9 and IO8 carry 10k pull-ups (R12, R11) so
 boot mode never depends on the weak internal pull-ups; the rest are left unconnected. The LEDs,
-buttons, USB-C and module print their Value (PWR, HEAT, COOL, RESET, BOOT, USBC, ESP32-C6) on the
+buttons, USB-C and module print their Value (PWR, MODE, RESET, BOOT, USBC, ESP32-C6) on the
 silkscreen instead of their reference designator.
 
 **USB-C.** Wired for USB 2.0 only: D+/D- go straight to the C6's native USB pins (IO13/IO12, module
@@ -127,7 +135,7 @@ from it.
 
 **Rules already set** (File → Board Setup): 0.2 mm clearance, 0.15 mm minimum track, 0.5 mm vias
 with 0.3 mm holes, matching JLCPCB's cheap 2-layer process. Net class `Power` covers `+5V`,
-`+3V3`, `GND`, `5V_USB`, `5V_USB_IN`, `5V_CN105` and `12V_CN105` and makes those tracks 0.5 mm
+`+3V3`, `GND`, `5V_USB`, `5V_USB_IN`, `5V_HVAC` and `12V_HVAC` and makes those tracks 0.5 mm
 automatically; everything else is 0.25 mm.
 
 **Antenna keep-out.** The 6 mm antenna section of the WROOM-1 (the end away from the pins) hangs
@@ -135,7 +143,7 @@ over the top edge. No copper, tracks, vias or parts under it on either layer, an
 for no metal, including the enclosure, within about 15 mm of that end.
 
 **Placement rules that matter.** C5 (100 nF) stays tight against the module 3V3 pin, and C6/C9
-(C8/C10 for U5) against U4's VCCB/VCCA pins; C2/C3 at U2; C1, C4 and C7 are relaxed. D3 goes next to the CN105 connector with a
+(C8/C10 for U5) against U4's VCCB/VCCA pins; C2/C3 at U2; C1, C4 and C7 are relaxed. D3 goes next to HVAC1 with a
 short ground return. D1 and R10 can sit anywhere on their nets. The USB D+/D- pair runs side by
 side; a via or two and a few millimetres of length mismatch are fine at USB full speed. Both
 connectors are placed so their openings are flush with the bottom board edge: the Grove footprint
@@ -203,20 +211,22 @@ force Standard assembly, and which extended parts carry a loading fee.
 
 Neither firmware drives the thermostat port yet. The mUART project's ESPHome component
 (`mitsubishi_itp`, [muart-group.github.io](https://muart-group.github.io/user/configuration/thermostat))
-proxies an MHK2 on a second UART (`uart_thermostat`, here IO19 TX / IO20 RX, 2400 baud, even
+proxies an MHK2 on a second UART (`uart_thermostat`, here IO10 TX / IO11 RX, 2400 baud, even
 parity) and forwards most packets unchanged.
 
 Two firmwares live in [`../software/`](../software/): ESPHome over Wi-Fi in `software/wifi/` and
 Matter over Thread in `software/matter/`, each with build and flashing steps. The pins both rely
-on: UART TX GPIO6 and RX GPIO7, LEDs PWR GPIO23 / HEAT GPIO22 / COOL GPIO21 (high is
-on), BOOT on GPIO9, console on the USB-C port.
+on: UART TX GPIO6 and RX GPIO7 (boards up to 0.4.0; the next board moves them to TX GPIO19 and
+RX GPIO18, which the firmware does not handle yet), LEDs PWR GPIO23 / HEAT GPIO22 / COOL GPIO21 (high is
+on; the next board moves PWR to GPIO7 and replaces HEAT and COOL with an RGB LED on GPIO16 red /
+GPIO3 green / GPIO2 blue, on when low, also not handled yet), BOOT on GPIO9, console on the USB-C port.
 
 ## Bring-up checklist
 
 Written for the 0.3.0 and 0.4.0 boards (Grove socket, Serin cable). On later boards step 4
-checks the straight CN105 cable instead: pin 2 to GND, pin 3 to Q1 pin 3, pin 1 to J2 pin 1.
+checks the straight CN105 cable instead: pin 2 to GND, pin 3 to Q1 pin 3, pin 1 to TSTAT1 pin 1.
 Step 3 also differs on later boards: their TXU0202 translators run from the heat pump's 5 V, so on
-USB power alone CN105 pin 5 reads about 0 V; check it once the heat pump is connected (step 5).
+USB power alone HVAC1 pin 5 reads about 0 V; check it once the heat pump is connected (step 5).
 
 1. Power from USB only. Measure +3V3 on C3: expect 3.25–3.35 V. The module should enumerate as a
    USB serial/JTAG device on the Mac (`ls /dev/cu.usb*`).
@@ -226,7 +236,7 @@ USB power alone CN105 pin 5 reads about 0 V; check it once the heat pump is conn
    with its CN105 end loose, and use the meter's continuity mode, poking a probe (or a bit of wire)
    into the cavities of the CN105 plug. Cavity 1 (the ▲ end) is empty.
    - Cavity 2 (black) beeps to the USB-C shell, which is GND.
-   - Cavity 3 (red) beeps to Q1 pin 3, the lone pin on one side of the SOT-23 (the `5V_CN105`
+   - Cavity 3 (red) beeps to Q1 pin 3, the lone pin on one side of the SOT-23 (the `5V_HVAC`
      net), and does **not** beep to the USB-C shell.
 
    If black does not reach GND, the socket's pin 1 is mirrored relative to the cable; do not
@@ -245,39 +255,93 @@ These are in the schematic only. The next version bump turns this section into "
 
 ### Circuit
 
+- **Connectors and nets renamed:** the heat pump header CN105 is now HVAC1 and the thermostat
+  header J2 is now TSTAT1, on the schematic and the silkscreen. The heat pump's UART nets now match
+  the `TSTAT_*` ones: `HP_TX`/`HP_RX` are `HVAC_TX`/`HVAC_RX`, `CN105_TX_BUF`/`CN105_RX_BUF` are
+  `HVAC_TX_BUF`/`HVAC_RX_BUF`, and `CN105_TX_5V`/`CN105_RX_5V` are `HVAC_TX_5V`/`HVAC_RX_5V`. The
+  power nets follow too: `5V_CN105` is now `5V_HVAC` and `12V_CN105` is `12V_HVAC`, each still one
+  net from HVAC1 through to TSTAT1. Sections about 0.4.0 and earlier keep the old names.
+- **HEAT1 and COOL1 replaced by one RGB LED, MODE1** (XINGLIGHT XL-1615RGBC-RF, 1.6 × 1.5 mm,
+  common anode, LCSC C965840, extended, 514,192 in stock at JLCPCB on 2026-11-27, about $0.02).
+  The anode goes to +3V3; the red, green and blue cathodes go through R8 (220 Ω, C25091), R19
+  (680 Ω, C25130, new) and R9 (100 Ω, C25076), all three 0402 to save space next to the LED, to IO16, IO3 and IO2 (module pads 25, 26 and 27; IO16 was J1's TXD0, see below). Nets `LED_HEAT`/`LED_COOL` are now `LED_RED`/`LED_BLUE`, plus
+  `LED_GREEN`. Each colour
+  is on when its GPIO is low (the old LEDs were on when high).
+  - New project footprint `cn105:LED_XINGLIGHT_XL-1615RGBC_1.6x1.5mm`, from the datasheet's
+    recommended pads (0.45 × 0.65 mm on 1.25 × 0.95 mm centres). No 3D model.
+  - Pinout from the datasheet: 1 red, 2 anode, 3 green, 4 blue, pin 1 marked by the triangle. LCSC's
+    EasyEDA part numbers pins 3 and 4 the other way round but puts green and blue on the same pads,
+    so only the numbering differs. If green and blue turn out swapped on the real part, swap them in
+    firmware; no board change is needed.
+  - Extended parts: C965840 replaces C2293 (the blue LED), so the count is unchanged. The red LED
+    (C84256) and the 330 Ω (C23138) leave the BOM.
+- **Most resistors are now 0402.** R1, R4, R5, R6, R7, R10, R11, R12, R14 and R18 moved from 0603
+  to 0402 (UNI-ROYAL 0402WGF, all JLCPCB basic: 10k C25744, 100k C25741, 5.1k C25905, 1k C11702),
+  like the MODE1 resistors R8, R9 and R19. None dissipates more than about 5 mW, even with a faulty
+  USB-C cable, against 62.5 mW for an 0402. R2, R13, R15 and R17, the four in the CN105 and TSTAT
+  data lines, stay 0603: a shorted or miswired line puts more power through R13/R17 than an 0402
+  takes, and the larger case handles ESD pulses at the connector better.
+- **Smaller RESET and BOOT buttons.** RESET1 and BOOT1 are now the XUNPU TS-1088-AR02016
+  (3.9 × 3.0 mm, 2.0 mm high, 1.8 mm round actuator, LCSC C720477, JLCPCB basic, 680,703 in stock on
+  2026-11-27) instead of the 5.1 × 5.1 mm XKB TS-1187A (C318884). New project footprint
+  `cn105:SW_Push_1P1T_XUNPU_TS-1088_3.9x3mm`, with two pads per the datasheet's land pattern
+  (1.05 × 2.0 mm on 4.45 mm centres, pin 1 on the left) and KiCad's Alps SKRK 3D model, which has
+  a near-identical body. The symbol was already a two-pin `SW_Push`, so the nets don't change.
+- **Small capacitors are now 0402 too.** C1 (1 µF, Samsung CL05A105KA5NQNC, 25 V X5R, C52923) and
+  the five 100 nF decoupling caps C5, C6, C8, C9 and C10 (Samsung CL05B104KB54PNC, 50 V X7R,
+  C307331), all JLCPCB basic. C2 and C3 (10 µF 0603), C4 (22 µF 0805) and C7 (100 µF 1206) keep
+  their size: at 0402 a 10 µF part is only rated 6.3 V and keeps much less capacitance under DC
+  bias, and the larger values don't come in 0402 at all.
+- **UART pins moved and renamed.** The heat pump UART is now TX IO19 (module pad 17) and RX IO18
+  (pad 16), nets `HVAC_TX`/`HVAC_RX` (were `ESP_TX`/`ESP_RX` on IO6/IO7). The thermostat UART is TX IO10
+  (pad 11) and RX IO11 (pad 12), nets `TSTAT_TX`/`TSTAT_RX` (were `TSTAT_ESP_TX`/`TSTAT_ESP_RX`).
+  IO6 is now unconnected (IO7 carries the PWR LED). Module pads 16–19 run heat pump RX, heat pump TX, J1 RX, J1 TX; the PWR LED moved
+  from IO23 to IO7 (pad 7). R6 and R14 stay on the TX nets. None of these pins is a strapping pin. Note that
+  `HVAC_TX`/`TSTAT_TX` are the ESP's TX, while `HVAC_TX_5V`/`TSTAT_TX_5V` are the far end's TX.
+  Firmware for this board needs the new pins; 0.3.0 and 0.4.0 boards keep TX GPIO6 / RX GPIO7.
+- **J1 moved off the module's UART0 pins.** J1 pin 1 (TX) is now IO21 (pad 19) and pin 2 (RX) IO20
+  (pad 18), next to the heat pump UART, on nets `DEBUG_TX`/`DEBUG_RX` (were `UART0_TX`/`UART0_RX`); TXD0 (IO16, pad 25) drives the red LED and RXD0 (IO17,
+  pad 24) is unconnected. The ROM only uses TXD0/RXD0 for its boot messages and serial download, so
+  J1 no longer gives either: it carries only a UART the firmware maps to IO20/IO21 (ESP32-C6 can put
+  any UART on any GPIO). Flashing and the console are on the USB-C port, which also shows the ROM
+  boot messages. If firmware ever breaks USB-Serial-JTAG, hold BOOT while plugging in USB-C to get
+  the ROM's download mode back.
+- **D4's and D5's diodes swapped lines** (D4 pin 1 on `HVAC_RX_5V`, pin 2 on `HVAC_TX_5V`; D5
+  pin 1 on `TSTAT_RX_5V`, pin 2 on `TSTAT_TX_5V`). The two diodes in each are identical, so only
+  the routing changes.
 - **Renumbered U parts.** The heat pump's translator is now U4 (was U3, the 74AHCT1G125) and the
   USB ESD array is now U3 (was U4), so U1 is the module, U2 the regulator, U3 the USB protection
   and U4/U5 the two TXU0202 translators side by side. The 0.4.0 and earlier sections below keep
   the old numbers. In the PCB editor, `F8` carries the new numbers over by symbol link.
-- **Second CN105 port, J2 (TSTAT), for an MHK2 receiver.** A copy of the heat pump interface with
-  the data pins mirrored: U5 (TXU0202, wired like the new U4 below) drives J2 pin 4
-  (`TSTAT_RX_5V`) from IO19 (`TSTAT_ESP_TX`, module pad 17) through R17 (100 Ω), with R14 (10k)
-  holding IO19 high during boot. J2 pin 5 (`TSTAT_TX_5V`) comes back through R15 (1k) and U5 to
-  IO20 (`TSTAT_ESP_RX`, pad 18). C10 and C8 (100 nF) decouple U5's two sides. D5 (ESD5V0AP)
-  clamps both data pins. J2 pins 1 and 3 are the heat pump's 12 V and 5 V, passed straight
+- **Second CN105 port, TSTAT1, for an MHK2 receiver.** A copy of the heat pump interface with
+  the data pins mirrored: U5 (TXU0202, wired like the new U4 below) drives TSTAT1 pin 4
+  (`TSTAT_RX_5V`) from IO10 (`TSTAT_TX`, module pad 11) through R17 (100 Ω), with R14 (10k)
+  holding IO10 high during boot. TSTAT1 pin 5 (`TSTAT_TX_5V`) comes back through R15 (1k) and U5 to
+  IO11 (`TSTAT_RX`, pad 12). C10 and C8 (100 nF) decouple U5's two sides. D5 (ESD5V0AP)
+  clamps both data pins. TSTAT1 pins 1 and 3 are the heat pump's 12 V and 5 V, passed straight
   through.
 - **Level translators: U4 and U5 are TI TXU0202DCUR** (VSSOP-8, 2.3 × 2 mm, 0.5 mm pitch, LCSC
   C5186957, extended, 10,601 in stock at JLCPCB on 2026-11-27, about $0.74). Each replaces a
   74AHCT1G125 buffer (C7484) and a 10k/15k divider. One channel goes each way, with Schmitt-trigger
-  inputs and push-pull outputs (±12 mA at 5 V). The A side is `+3V3` and the B side `5V_CN105`
+  inputs and push-pull outputs (±12 mA at 5 V). The A side is `+3V3` and the B side `5V_HVAC`
   (not `+5V`), so with the heat pump off the outputs switch off (they do below 100 mV on either
   supply) instead of driving an unpowered unit from USB power; OE is tied to `+3V3`.
   - R2 and R15 are now 1k (C21190, basic) in series with the B2 inputs; R3 and R16 are gone.
-  - C6 and C8 now decouple `5V_CN105` (the B sides); new C9 and C10 (100 nF, C14663) decouple
+  - C6 and C8 now decouple `5V_HVAC` (the B sides); new C9 and C10 (100 nF, C14663) decouple
     `+3V3` (the A sides).
-  - R18 (100k, C25803, basic) from `5V_CN105` to GND, so the B supply sits at a defined 0 V
+  - R18 (100k, C25803, basic) from `5V_HVAC` to GND, so the B supply sits at a defined 0 V
     when the heat pump is unplugged instead of floating on D3's leakage. It draws about 50 µA
     from the heat pump while running.
   - R6 and R14 stay: TXU inputs have weak internal pull-downs, so a floating ESP TX during boot
     would otherwise send the heat pump a break.
   - Side effect: on USB power alone, with no heat pump, both ports are switched off, so the UART
     lines can't be checked on the bench without the heat pump's 5 V (or a bench 5 V on
-    `5V_CN105`).
+    `5V_HVAC`).
   - Same number of extended parts as before (C5186957 replaces C7484), so no new loading fee.
-- **CN105 is a 5-pin JST PA header again** (JST S05B-PASK-2(LF)(SN), LCSC C489718, extended,
+- **The heat pump header is a 5-pin JST PA header again** (JST S05B-PASK-2(LF)(SN), LCSC C489718, extended,
   4,786 in stock at JLCPCB on 2026-11-27), replacing the Grove socket. The Grove cable leaves out
   the heat pump's 12 V pin, and the thermostat port has to pass it on. Pins 2–5 keep their
-  connections; pin 1 is the new `12V_CN105` net, which only goes to J2 pin 1. The heat pump now
+  connections; pin 1 is the new `12V_HVAC` net, which only goes to TSTAT1 pin 1. The heat pump now
   needs a straight 5-wire CN105-to-CN105 cable instead of the Serin cable, and the Grove pin-1
   question goes away.
 - The ESP pins for the heat pump are unchanged, so the existing firmware still works with the
@@ -285,17 +349,22 @@ These are in the schematic only. The next version bump turns this section into "
 
 ### Layout (still to do)
 
-- Press `F8`. CN105's footprint changes from the Grove socket to
+- HEAT1 and COOL1 go away (delete their footprints if `F8` leaves them) and MODE1 comes in:
+  place it where the two LEDs were, with R8, R19 and R9 (0402) close by.
+- `F8` also swaps RESET1 and BOOT1 to the smaller switch footprint (two pads instead of four), and
+  ten more resistors and six capacitors to 0402 (see the Circuit list); touch up the
+  tracks to them, and keep C5, C6/C9 and C8/C10 tight against their supply pins. Its pads are small (0.45 mm wide), so neck its `+3V3` track down to 0.25 mm at the pad.
+- Press `F8`. HVAC1's footprint changes from the Grove socket to
   `cn105:JST_PA_S05B-PASK-2_1x05_P2.00mm_Horizontal` and U4's from SOT-23-5 to
-  `Package_SO:VSSOP-8_2.3x2mm_P0.5mm` (let it replace both). J2, U5, C8, C9, C10, R14, R15, R17,
+  `Package_SO:VSSOP-8_2.3x2mm_P0.5mm` (let it replace both). TSTAT1, U5, C8, C9, C10, R14, R15, R17,
   R18 and D5 come in, and R3 goes (delete it if F8 doesn't). U4's pads all change, so re-route it.
 - Two side-entry JST PA headers (about 12 mm wide and 8 mm deep each) and the USB-C may not all
-  fit on the bottom edge; J2 can go on a side edge. Keep each opening flush with its edge.
-- Route `12V_CN105` from CN105 pin 1 to J2 pin 1 as a power track. It is already in the `Power`
+  fit on the bottom edge; TSTAT1 can go on a side edge. Keep each opening flush with its edge.
+- Route `12V_HVAC` from HVAC1 pin 1 to TSTAT1 pin 1 as a power track. It is already in the `Power`
   net class, so it gets 0.5 mm.
-- D5 right at J2 with a short ground return, R17 next to U5. Each TXU0202 gets its two 100 nF
+- D5 right at TSTAT1 with a short ground return, R17 next to U5. Each TXU0202 gets its two 100 nF
   caps right at its VCCA (pin 3) and VCCB (pin 7): C9/C6 for U4, C10/C8 for U5.
-- `5V_CN105` now also goes to U4 and U5 pin 7 (VCCB), not only to Q1. R18 can go anywhere on
+- `5V_HVAC` now also goes to U4 and U5 pin 7 (VCCB), not only to Q1. R18 can go anywhere on
   that net.
 
 ## Changes from 0.3.0 to 0.4.0
@@ -356,7 +425,7 @@ firmware needs no change: no ESP pin moved.
   that some indoor units cannot power a Wireless Interface 2 and an MHK1 at once, so watch for
   resets when both are plugged in.
 - **Thermostat pin roles.** The mUART docs say the thermostat's TX/RX are swapped relative to the
-  heat pump (pin 4 to the ESP's TX, pin 5 to its RX); J2 is wired that way. A schedule on the
+  heat pump (pin 4 to the ESP's TX, pin 5 to its RX); TSTAT1 is wired that way. A schedule on the
   thermostat still sends commands that override Home Assistant's.
 
 - CN105 pin order (12V, GND, 5V, TX, RX) and which end is pin 1 on your unit's socket.
@@ -366,7 +435,7 @@ firmware needs no change: no ESP pin moved.
   NanoC6 schematic numbers the same socket the other way (GND = pin 4), and Megastar's drawing
   numbers no pins at all, so this is unconfirmed until bring-up step 4 passes. If it is mirrored,
   the heat pump's GND lands on U3's output, its 5 V on the R2/R3 divider, its TX on the
-  `5V_CN105` input and its RX on GND: the board gets no power and nothing works. The fix is a
+  `5V_HVAC` input and its RX on GND: the board gets no power and nothing works. The fix is a
   cable with the Grove end re-pinned in reverse order, not a new board.
 - (0.3.0 and 0.4.0 only.) U3 must be an **AHCT** part. AHC or LVC in the same package will not translate 3.3 V → 5 V reliably.
 - The heat pump's 5 V pin can supply a few hundred mA on most units. C7 (100 µF on +5V near Q1 and U2)

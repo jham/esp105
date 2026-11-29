@@ -11,6 +11,525 @@
 		(comment 1 "Starter schematic. Verify the CN105 pinout on your unit before use.")
 	)
 	(lib_symbols
+		(symbol "Device:LED_RAGB"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 9.398 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LED_RAGB"
+				(at 0 -8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "RGB LED, red/anode/green/blue"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "LED RGB diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LED_RAGB_0_0"
+				(text "R"
+					(at -1.905 3.81 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(text "G"
+					(at -1.905 -1.27 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(text "B"
+					(at -1.905 -6.35 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(symbol "LED_RAGB_0_1"
+				(polyline
+					(pts
+						(xy -1.27 6.35) (xy -1.27 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 6.35) (xy -1.27 3.81) (xy -1.27 3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 5.08) (xy -2.54 5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 5.08) (xy 1.27 5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy -1.27 -1.27) (xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -3.81) (xy -1.27 -6.35)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -5.08) (xy -2.54 -5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -5.08) (xy 1.27 -5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 6.35) (xy 0.508 7.874) (xy -0.254 7.874) (xy 0.508 7.874) (xy 0.508 7.112)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 1.27) (xy 0.508 2.794) (xy -0.254 2.794) (xy 0.508 2.794) (xy 0.508 2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 -3.81) (xy 0.508 -2.286) (xy -0.254 -2.286) (xy 0.508 -2.286) (xy 0.508 -3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 6.35) (xy 1.524 7.874) (xy 0.762 7.874) (xy 1.524 7.874) (xy 1.524 7.112)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.27) (xy 1.524 2.794) (xy 0.762 2.794) (xy 1.524 2.794) (xy 1.524 2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -3.81) (xy 1.524 -2.286) (xy 0.762 -2.286) (xy 1.524 -2.286) (xy 1.524 -3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 6.35) (xy 1.27 3.81) (xy -1.27 5.08) (xy 1.27 6.35)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 1.27 6.35)
+					(end 1.27 6.35)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 1.27 3.81)
+					(end 1.27 6.35)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 1.27 1.27)
+					(end 1.27 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy 2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 1.27 -1.27)
+					(end 1.27 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -3.81) (xy 1.27 -6.35) (xy -1.27 -5.08) (xy 1.27 -3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -5.08) (xy 2.032 -5.08) (xy 2.032 5.08) (xy 1.27 5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 2.794 8.382)
+					(end -2.794 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "LED_RAGB_1_1"
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 2.54)
+					(name "RK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "GK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 2.54)
+					(name "BK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "cn105:TXU0202"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -5484,7 +6003,7 @@
 		)
 		(uuid "30abe81c-d121-4f46-a529-ba6c5a3bdc24")
 	)
-	(text "UART1 on IO6/IO7 talks to the heat pump.\nIO4, IO5, IO8, IO9, IO15 are boot-strapping pins: IO9 (BOOT button) and IO8 each get a 10k pull-up (R12, R11) so boot mode is never left to the weak internal pull-ups. IO12/IO13 are the native USB pins."
+	(text "UART1 talks to the heat pump: TX on IO19, RX on IO18 (0.4.0 and earlier: TX IO6, RX IO7).\nThe thermostat UART is TX IO10, RX IO11.\nIO4, IO5, IO8, IO9, IO15 are boot-strapping pins: IO9 (BOOT button) and IO8 each get a 10k pull-up (R12, R11) so boot mode is never left to the weak internal pull-ups. IO12/IO13 are the native USB pins."
 		(exclude_from_sim no)
 		(at 247.65 50.8 0)
 		(effects
@@ -5506,7 +6025,7 @@
 		)
 		(uuid "4a931565-960e-4f6e-a0f0-373f1ac2c6b9")
 	)
-	(text "U4 (TXU0202): A side +3V3, B side 5V_CN105 (the heat\npump's own 5 V), so with the heat pump off its outputs\nswitch off and a USB-powered board never drives it.\nOE tied high = always on. C9 decouples VCCA, C6 VCCB.\nR6 keeps TX idle-high while the ESP boots."
+	(text "U4 (TXU0202): A side +3V3, B side 5V_HVAC (the heat\npump's own 5 V), so with the heat pump off its outputs\nswitch off and a USB-powered board never drives it.\nOE tied high = always on. C9 decouples VCCA, C6 VCCB.\nR6 keeps TX idle-high while the ESP boots."
 		(exclude_from_sim no)
 		(at 88.9 109.22 0)
 		(effects
@@ -5528,7 +6047,7 @@
 		)
 		(uuid "a4f609f7-c155-4fae-96fa-c6c04aeb7fcc")
 	)
-	(text "AP2112K-3.3: 600 mA, 0.25 V dropout. Wi-Fi TX bursts are the worst case.\nPWR_FLAGs tell ERC that +5V, 5V_USB, 5V_CN105 and GND are really powered."
+	(text "AP2112K-3.3: 600 mA, 0.25 V dropout. Wi-Fi TX bursts are the worst case.\nPWR_FLAGs tell ERC that +5V, 5V_USB, 5V_HVAC and GND are really powered."
 		(exclude_from_sim no)
 		(at 162.56 203.2 0)
 		(effects
@@ -5598,28 +6117,12 @@
 		(uuid "e01ee8fd-fc41-4f96-9123-54f2a91ec24f")
 	)
 	(no_connect
-		(at 339.09 101.6)
-		(uuid "0d808374-499f-4b6e-9e4d-78e8f7a4e579")
-	)
-	(no_connect
 		(at 66.04 177.8)
 		(uuid "29945382-5114-4ed8-a0b8-d30d5d216a96")
 	)
 	(no_connect
-		(at 308.61 91.44)
-		(uuid "41d4df71-a8f2-4f67-b2dd-8943ae41ffc5")
-	)
-	(no_connect
 		(at 308.61 96.52)
 		(uuid "42730d77-d63b-42d9-8225-7035b1801884")
-	)
-	(no_connect
-		(at 308.61 111.76)
-		(uuid "50e2e43e-3157-4dee-b820-e8e9708252d1")
-	)
-	(no_connect
-		(at 308.61 93.98)
-		(uuid "6098c1a3-1c84-45de-b8bb-0a066e2e7f21")
 	)
 	(no_connect
 		(at 308.61 86.36)
@@ -5633,15 +6136,9 @@
 		(at 66.04 180.34)
 		(uuid "86fd6160-4cd4-4a43-a818-fdfe63084abc")
 	)
-	
 	(no_connect
 		(at 308.61 99.06)
 		(uuid "9a71035e-a8ec-4e31-a179-1d4a88038ddf")
-	)
-	
-	(no_connect
-		(at 308.61 114.3)
-		(uuid "e0247aaa-b862-4a4d-b5ba-c0442c330df7")
 	)
 	(no_connect
 		(at 308.61 88.9)
@@ -5669,16 +6166,6 @@
 	)
 	(wire
 		(pts
-			(xy 339.09 111.76) (xy 349.25 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "07129722-491a-4249-9a21-30176b83d4ac")
-	)
-	(wire
-		(pts
 			(xy 34.29 76.2) (xy 27.94 76.2)
 		)
 		(stroke
@@ -5686,26 +6173,6 @@
 			(type default)
 		)
 		(uuid "0cc52ebf-236c-406e-b8bf-3fb32fb153fe")
-	)
-	(wire
-		(pts
-			(xy 262.89 165.1) (xy 269.24 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0cc7a819-cf45-4446-8fc5-9bd7695b2119")
-	)
-	(wire
-		(pts
-			(xy 347.98 116.84) (xy 347.98 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0db013aa-4dbb-4359-b692-e124c261a751")
 	)
 	(wire
 		(pts
@@ -5749,16 +6216,6 @@
 	)
 	(wire
 		(pts
-			(xy 308.61 101.6) (xy 306.07 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1425cd54-027e-40d2-b886-ebd557c9bf3d")
-	)
-	(wire
-		(pts
 			(xy 45.72 78.74) (xy 43.18 78.74)
 		)
 		(stroke
@@ -5766,26 +6223,6 @@
 			(type default)
 		)
 		(uuid "14e1763d-6746-488a-a6a1-5c59191d38f3")
-	)
-	(wire
-		(pts
-			(xy 347.98 114.3) (xy 339.09 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "178dff68-29a1-4e8e-913a-42e50eca1475")
-	)
-	(wire
-		(pts
-			(xy 281.94 195.58) (xy 281.94 198.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "17d4beb1-fd00-4692-b082-f19fd78c9048")
 	)
 	(wire
 		(pts
@@ -5839,16 +6276,6 @@
 	)
 	(wire
 		(pts
-			(xy 262.89 148.59) (xy 262.89 146.05)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1fd96a83-e319-4f81-a588-9e1ce06cab31")
-	)
-	(wire
-		(pts
 			(xy 187.96 168.91) (xy 187.96 166.37)
 		)
 		(stroke
@@ -5876,16 +6303,6 @@
 			(type default)
 		)
 		(uuid "237ad6fe-7efa-4d39-93ec-395912920cc5")
-	)
-	(wire
-		(pts
-			(xy 276.86 195.58) (xy 281.94 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "23f13e37-2f55-4d37-97fc-d8925db40f04")
 	)
 	(wire
 		(pts
@@ -6099,16 +6516,6 @@
 	)
 	(wire
 		(pts
-			(xy 262.89 195.58) (xy 269.24 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "57b732c0-3d2f-4ebe-844c-3f3d9e26cd00")
-	)
-	(wire
-		(pts
 			(xy 66.04 170.18) (xy 68.58 170.18)
 		)
 		(stroke
@@ -6219,16 +6626,6 @@
 	)
 	(wire
 		(pts
-			(xy 262.89 156.21) (xy 262.89 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ab9b25d-40d3-42bc-99c3-7d8505e189ff")
-	)
-	(wire
-		(pts
 			(xy 40.64 73.66) (xy 40.64 68.58)
 		)
 		(stroke
@@ -6236,16 +6633,6 @@
 			(type default)
 		)
 		(uuid "7b445057-1d37-4c95-832c-bf8e86960b94")
-	)
-	(wire
-		(pts
-			(xy 281.94 165.1) (xy 281.94 167.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7f2d5d16-c677-4c46-a821-f45249236853")
 	)
 	(wire
 		(pts
@@ -6319,16 +6706,6 @@
 	)
 	(wire
 		(pts
-			(xy 347.98 116.84) (xy 349.25 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92259f1a-48e6-448d-8118-246d9bd4777b")
-	)
-	(wire
-		(pts
 			(xy 281.94 134.62) (xy 281.94 137.16)
 		)
 		(stroke
@@ -6336,16 +6713,6 @@
 			(type default)
 		)
 		(uuid "92c5542d-6581-4212-b879-08a0d4571596")
-	)
-	(wire
-		(pts
-			(xy 262.89 179.07) (xy 262.89 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "93e03165-3ad1-4174-ae94-320046f285b7")
 	)
 	(wire
 		(pts
@@ -6489,16 +6856,6 @@
 	)
 	(wire
 		(pts
-			(xy 276.86 165.1) (xy 281.94 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be4801de-b4d9-4ad8-a131-7a17dc50cfae")
-	)
-	(wire
-		(pts
 			(xy 80.01 142.24) (xy 80.01 139.7)
 		)
 		(stroke
@@ -6526,16 +6883,6 @@
 			(type default)
 		)
 		(uuid "c435557b-f664-4606-b9a8-bcb163faae51")
-	)
-	(wire
-		(pts
-			(xy 262.89 186.69) (xy 262.89 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c75ed9b8-6931-42ed-b649-5d9e8479fd19")
 	)
 	(wire
 		(pts
@@ -6709,16 +7056,6 @@
 	)
 	(wire
 		(pts
-			(xy 308.61 104.14) (xy 306.07 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6010ce9-896c-4fbd-b4ee-574cd74c9f88")
-	)
-	(wire
-		(pts
 			(xy 97.79 142.24) (xy 97.79 139.7)
 		)
 		(stroke
@@ -6787,16 +7124,6 @@
 		)
 		(uuid "ffed98da-038c-4a10-9e2f-c2a6a5c852d7")
 	)
-	(label "LED_HEAT"
-		(at 262.89 146.05 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "02d53ac5-f3e1-40df-b8cf-0a5c0558fa6b")
-	)
 	(label "USB_D-"
 		(at 111.76 160.02 180)
 		(effects
@@ -6837,17 +7164,7 @@
 		)
 		(uuid "27a904d4-5fef-405b-a6b6-1441e04a23ba")
 	)
-	(label "ESP_TX"
-		(at 306.07 101.6 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3186f40e-d192-4e0b-baa0-e69d73bd380c")
-	)
-	(label "CN105_RX_5V"
+	(label "HVAC_RX_5V"
 		(at 43.18 81.28 180)
 		(effects
 			(font
@@ -6877,7 +7194,7 @@
 		)
 		(uuid "39a9849c-064c-4d98-8b8d-b8519e4ae76a")
 	)
-	(label "CN105_TX_5V"
+	(label "HVAC_TX_5V"
 		(at 59.69 64.77 90)
 		(effects
 			(font
@@ -6887,7 +7204,7 @@
 		)
 		(uuid "3adf9163-9a19-4e36-896e-20973d58a4c6")
 	)
-	(label "CN105_TX_BUF"
+	(label "HVAC_TX_BUF"
 		(at 62.23 78.74 0)
 		(effects
 			(font
@@ -6897,7 +7214,7 @@
 		)
 		(uuid "5205a4b4-f8cb-4c5f-beb6-36d021907274")
 	)
-	(label "LED_COOL"
+	(label "DEBUG_TX"
 		(at 349.25 109.22 0)
 		(effects
 			(font
@@ -6947,16 +7264,6 @@
 		)
 		(uuid "7b4d1e6d-f99f-4cfd-a105-1874967a00a1")
 	)
-	(label "LED_PWR"
-		(at 349.25 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "925c0f92-0601-4e18-a6f7-dda17e6d0d99")
-	)
 	(label "IO9_BOOT"
 		(at 237.49 77.47 270)
 		(effects
@@ -6967,7 +7274,7 @@
 		)
 		(uuid "9cd117ba-a084-4637-9bd8-7102e89f13a2")
 	)
-	(label "CN105_TX_5V"
+	(label "HVAC_TX_5V"
 		(at 43.18 78.74 180)
 		(effects
 			(font
@@ -7027,16 +7334,6 @@
 		)
 		(uuid "cdfd47b3-0eef-4212-ba2c-1c52694aad33")
 	)
-	(label "LED_HEAT"
-		(at 349.25 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d61dcc1a-09e8-4a26-9293-ee74c0308121")
-	)
 	(label "USB_D+"
 		(at 127 162.56 0)
 		(effects
@@ -7067,26 +7364,6 @@
 		)
 		(uuid "ed1863eb-031f-4cd0-a918-1cce6a56c290")
 	)
-	(label "LED_COOL"
-		(at 262.89 176.53 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ed53ddb2-de46-4b07-9f5c-5f3cd76c2078")
-	)
-	(label "ESP_RX"
-		(at 306.07 104.14 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f0363c77-e34a-4f55-872e-2e2980eae886")
-	)
 	(label "IO9_BOOT"
 		(at 306.07 109.22 180)
 		(effects
@@ -7097,7 +7374,7 @@
 		)
 		(uuid "f266487f-3d49-4aca-8cdd-fb4962d7ee18")
 	)
-	(label "ESP_TX"
+	(label "HVAC_TX"
 		(at 78.74 76.2 180)
 		(effects
 			(font
@@ -7107,7 +7384,7 @@
 		)
 		(uuid "f610f069-fceb-4100-bc82-bfee3eb0cd3a")
 	)
-	(label "CN105_RX_BUF"
+	(label "HVAC_RX_BUF"
 		(at 114.3 76.2 0)
 		(effects
 			(font
@@ -7392,7 +7669,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 78.74 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -7425,7 +7702,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
+			(at 78.74 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 78.74 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -7484,7 +7772,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 334.01 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -7517,7 +7805,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C307331"
+			(at 334.01 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KB54PNC"
 			(at 334.01 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -7813,98 +8112,6 @@
 			(project "cn105"
 				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
 					(reference "U4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 262.89 182.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "13193ac5-c8f0-4be6-b97e-5c611908cb14")
-		(property "Reference" "R9"
-			(at 265.43 181.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "330"
-			(at 265.43 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 262.89 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 262.89 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 262.89 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C23138"
-			(at 262.89 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b6160941-460d-4c94-aad6-e76a37e65efc")
-		)
-		(pin "2"
-			(uuid "94cb284c-c9df-49d7-a40c-7a16de3d75e3")
-		)
-		(instances
-			(project "cn105"
-				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -9018,7 +9225,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 91.44 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9051,7 +9258,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C23186"
+		(property "LCSC" "C25905"
+			(at 91.44 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF5101TCE"
 			(at 91.44 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9072,83 +9290,6 @@
 			(project "cn105"
 				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
 					(reference "R5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 281.94 167.64 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "355b6483-08cc-4f37-b5fb-ff800e18d72a")
-		(property "Reference" "#PWR40"
-			(at 281.94 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 281.94 171.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 281.94 167.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 281.94 167.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 281.94 167.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1bfffc56-cf9c-40f5-bbad-418e2858fd68")
-		)
-		(instances
-			(project "cn105"
-				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "#PWR40")
 					(unit 1)
 				)
 			)
@@ -9176,7 +9317,7 @@
 				)
 			)
 		)
-		(property "Value" "5V_CN105"
+		(property "Value" "5V_HVAC"
 			(at 34.29 72.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9264,7 +9405,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 237.49 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -9297,7 +9438,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
+			(at 237.49 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 237.49 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -9356,7 +9508,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 262.89 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -9389,7 +9541,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
+			(at 262.89 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 262.89 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -9448,7 +9611,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 132.08 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -9481,7 +9644,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C307331"
+			(at 132.08 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KB54PNC"
 			(at 132.08 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -9502,98 +9676,6 @@
 			(project "cn105"
 				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
 					(reference "C6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 262.89 152.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "44c15b8a-407d-4131-87e7-096dfe7aa91d")
-		(property "Reference" "R8"
-			(at 265.43 151.13 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "330"
-			(at 265.43 153.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 262.89 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 262.89 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 262.89 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C23138"
-			(at 262.89 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "05b5c264-7037-4594-8a8f-d360a04e991a")
-		)
-		(pin "2"
-			(uuid "998c60a0-daa0-4b48-86cf-765360dc19a5")
-		)
-		(instances
-			(project "cn105"
-				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -9878,7 +9960,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 262.89 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -9911,7 +9993,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C11702"
+			(at 262.89 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1001TCE"
 			(at 262.89 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -9959,7 +10052,7 @@
 				)
 			)
 		)
-		(property "Value" "5V_CN105"
+		(property "Value" "5V_HVAC"
 			(at 199.39 151.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10461,7 +10554,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 171.45 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -10494,7 +10587,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25741"
+			(at 171.45 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
 			(at 171.45 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -10515,83 +10619,6 @@
 			(project "cn105"
 				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
 					(reference "R10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 281.94 198.12 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5c4dd218-98d4-488d-996a-7ee1ddc575ce")
-		(property "Reference" "#PWR41"
-			(at 281.94 204.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 281.94 201.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 281.94 198.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 281.94 198.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 281.94 198.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "64ec9f93-1c6b-40e9-a180-88d0d7c78967")
-		)
-		(instances
-			(project "cn105"
-				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "#PWR41")
 					(unit 1)
 				)
 			)
@@ -10777,7 +10804,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 83.82 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -10810,7 +10837,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C23186"
+		(property "LCSC" "C25905"
+			(at 83.82 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF5101TCE"
 			(at 83.82 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -10868,7 +10906,7 @@
 				)
 			)
 		)
-		(property "Footprint" "cn105:SW_Push_1P1T_XKB_TS-1187A"
+		(property "Footprint" "cn105:SW_Push_1P1T_XUNPU_TS-1088_3.9x3mm"
 			(at 278.13 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -10901,7 +10939,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 278.13 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -10912,7 +10950,7 @@
 				)
 			)
 		)
-		(property "MPN" "TS-1187A-B-A-B"
+		(property "MPN" "XUNPU TS-1088-AR02016"
 			(at 278.13 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -11180,7 +11218,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "68d79c8f-16ed-4412-83fe-123a4f2aae80")
-		(property "Reference" "CN105"
+		(property "Reference" "HVAC1"
 			(at 50.8 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11274,7 +11312,7 @@
 		(instances
 			(project "cn105"
 				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "CN105")
+					(reference "HVAC1")
 					(unit 1)
 				)
 			)
@@ -11405,7 +11443,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 262.89 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -11438,7 +11476,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C15849"
+		(property "LCSC" "C52923"
+			(at 262.89 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05A105KA5NQNC"
 			(at 262.89 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -11613,118 +11662,6 @@
 			(project "cn105"
 				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
 					(reference "#PWR19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 273.05 165.1 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "70239205-5db6-4678-8d55-48ab6deb7b2f")
-		(property "Reference" "HEAT1"
-			(at 273.05 162.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "HEAT"
-			(at 273.05 167.89 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 273.05 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 273.05 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 273.05 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Color" "Red"
-			(at 0 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C84256"
-			(at 273.05 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "NCD0805R1"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "78036683-0b33-4ba1-b069-8849af47ab38")
-		)
-		(pin "2"
-			(uuid "aa72df49-7f80-4709-a303-07b62c9fa866")
-		)
-		(instances
-			(project "cn105"
-				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "HEAT1")
 					(unit 1)
 				)
 			)
@@ -12529,7 +12466,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 250.19 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -12562,7 +12499,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
+			(at 250.19 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 250.19 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -13227,7 +13175,7 @@
 				)
 			)
 		)
-		(property "Footprint" "cn105:SW_Push_1P1T_XKB_TS-1187A"
+		(property "Footprint" "cn105:SW_Push_1P1T_XUNPU_TS-1088_3.9x3mm"
 			(at 278.13 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -13260,7 +13208,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 278.13 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -13271,7 +13219,7 @@
 				)
 			)
 		)
-		(property "MPN" "TS-1187A-B-A-B"
+		(property "MPN" "XUNPU TS-1088-AR02016"
 			(at 278.13 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -13709,118 +13657,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:LED")
-		(at 273.05 195.58 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e4ca26b5-8112-4fbe-9159-a3fa14740682")
-		(property "Reference" "COOL1"
-			(at 273.05 193.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "COOL"
-			(at 273.05 198.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 273.05 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 273.05 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 273.05 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Color" "White"
-			(at 0 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C2293"
-			(at 273.05 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "KT-0805B"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5ff11904-2cc1-4dbf-be93-ede4111d2d27")
-		)
-		(pin "2"
-			(uuid "ecb8a3f2-af8d-4604-a4f0-7d1d633d8a1e")
-		)
-		(instances
-			(project "cn105"
-				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "COOL1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Regulator_Linear:AP2112K-3.3")
 		(at 210.82 172.72 0)
 		(unit 1)
@@ -14031,7 +13867,7 @@
 				)
 			)
 		)
-		(property "Value" "5V_CN105"
+		(property "Value" "5V_HVAC"
 			(at 132.08 61.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14477,7 +14313,7 @@
 		)
 		(uuid "368370c5-3477-4c39-8b51-0c0c3c542e49")
 	)
-	(label "CN105_RX_BUF"
+	(label "HVAC_RX_BUF"
 		(at 167.64 66.04 90)
 		(effects
 			(font
@@ -14497,7 +14333,7 @@
 		)
 		(uuid "083435b2-1893-4236-8665-32d6ab6959d6")
 	)
-	(label "CN105_RX_5V"
+	(label "HVAC_RX_5V"
 		(at 167.64 78.74 0)
 		(effects
 			(font
@@ -14517,7 +14353,7 @@
 		)
 		(uuid "fd4f0f53-6880-4157-98df-1df230d3996d")
 	)
-	(label "CN105_TX_5V"
+	(label "HVAC_RX_5V"
 		(at 187.96 66.04 90)
 		(effects
 			(font
@@ -14537,7 +14373,7 @@
 		)
 		(uuid "ff5da8f8-9da9-455a-953d-07d32b0079a9")
 	)
-	(label "CN105_RX_5V"
+	(label "HVAC_TX_5V"
 		(at 193.04 66.04 90)
 		(effects
 			(font
@@ -14569,7 +14405,7 @@
 	)
 	(wire
 		(pts
-			(xy 339.09 81.28) (xy 365.76 81.28)
+			(xy 339.09 81.28) (xy 349.25 81.28)
 		)
 		(stroke
 			(width 0)
@@ -14577,8 +14413,8 @@
 		)
 		(uuid "da8de139-5916-43b0-8a87-c1b9008a8fa4")
 	)
-	(label "UART0_TX"
-		(at 344.17 81.28 0)
+	(label "DEBUG_TX"
+		(at 375.92 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14589,7 +14425,7 @@
 	)
 	(wire
 		(pts
-			(xy 339.09 83.82) (xy 365.76 83.82)
+			(xy 375.92 83.82) (xy 386.08 83.82)
 		)
 		(stroke
 			(width 0)
@@ -14597,8 +14433,8 @@
 		)
 		(uuid "b172d5e8-f58c-4f30-b32a-ca80aa1dd03f")
 	)
-	(label "UART0_RX"
-		(at 344.17 83.82 0)
+	(label "DEBUG_RX"
+		(at 375.92 83.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14609,7 +14445,7 @@
 	)
 	(wire
 		(pts
-			(xy 365.76 86.36) (xy 363.22 86.36)
+			(xy 386.08 86.36) (xy 383.54 86.36)
 		)
 		(stroke
 			(width 0)
@@ -14619,7 +14455,7 @@
 	)
 	(wire
 		(pts
-			(xy 363.22 86.36) (xy 363.22 88.9)
+			(xy 383.54 86.36) (xy 383.54 88.9)
 		)
 		(stroke
 			(width 0)
@@ -14627,7 +14463,7 @@
 		)
 		(uuid "db550df4-c35d-4165-9ee7-69e439acba97")
 	)
-	(text "R13 limits current into U4's output from ESD, a short or a miswired cable.\nD4 clamps ESD on both CN105 data pins (5 V working voltage, common anode).\nPlace D4 right at the CN105 header with a short ground return."
+	(text "R13 limits current into U4's output from ESD, a short or a miswired cable.\nD4 clamps ESD on both CN105 data pins (5 V working voltage, common anode).\nPlace D4 right at HVAC1 with a short ground return."
 		(exclude_from_sim no)
 		(at 153.67 91.44 0)
 		(effects
@@ -14649,7 +14485,7 @@
 		)
 		(uuid "72817876-73a9-47fd-b135-f8eb55f9be15")
 	)
-	(text "J1: UART0 for a 3.3 V USB-serial adapter (ROM boot log,\nserial flashing with BOOT held). Not fitted (DNP)."
+	(text "J1: firmware UART on IO21/IO20 for a 3.3 V USB-serial adapter.\nNot the ROM's UART0 (TXD0 drives the red LED). Not fitted (DNP)."
 		(exclude_from_sim no)
 		(at 355.6 99.06 0)
 		(effects
@@ -14974,7 +14810,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 370.84 83.82 0)
+		(at 391.16 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14984,7 +14820,7 @@
 		(dnp yes)
 		(uuid "baeef0f6-26bc-463d-93f3-e868816b5d5b")
 		(property "Reference" "J1"
-			(at 370.84 77.47 0)
+			(at 391.16 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14994,7 +14830,7 @@
 			)
 		)
 		(property "Value" "UART0"
-			(at 370.84 90.17 0)
+			(at 391.16 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15004,7 +14840,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-			(at 370.84 83.82 0)
+			(at 391.16 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15015,7 +14851,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 370.84 83.82 0)
+			(at 391.16 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15025,8 +14861,8 @@
 				)
 			)
 		)
-		(property "Description" "UART0 for a 3.3 V USB-serial adapter: 1 TXD0, 2 RXD0, 3 GND. Not fitted."
-			(at 370.84 83.82 0)
+		(property "Description" "UART for a 3.3 V USB-serial adapter: 1 TX (IO21), 2 RX (IO20), 3 GND. Not fitted."
+			(at 391.16 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15037,7 +14873,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 370.84 83.82 0)
+			(at 391.16 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15298,7 +15134,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 363.22 88.9 0)
+		(at 383.54 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15308,7 +15144,7 @@
 		(dnp no)
 		(uuid "cd998a85-d94f-4f9d-927b-549965153b22")
 		(property "Reference" "#PWR55"
-			(at 363.22 95.25 0)
+			(at 383.54 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15319,7 +15155,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 363.22 92.71 0)
+			(at 383.54 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15329,7 +15165,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 363.22 88.9 0)
+			(at 383.54 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15340,7 +15176,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 363.22 88.9 0)
+			(at 383.54 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15351,7 +15187,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 363.22 88.9 0)
+			(at 383.54 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15492,7 +15328,7 @@
 				)
 			)
 		)
-		(property "Value" "12V_CN105"
+		(property "Value" "12V_HVAC"
 			(at 43.18 54.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15569,7 +15405,7 @@
 				)
 			)
 		)
-		(property "Value" "12V_CN105"
+		(property "Value" "12V_HVAC"
 			(at 149.86 174.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15744,7 +15580,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 78.74 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -15777,7 +15613,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C25744"
+			(at 78.74 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
 			(at 78.74 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -16111,7 +15958,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 132.08 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -16144,7 +15991,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C307331"
+			(at 132.08 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KB54PNC"
 			(at 132.08 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -16181,7 +16039,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "30e39a92-f5b3-4e58-ae6f-799ef6c81947")
-		(property "Reference" "J2"
+		(property "Reference" "TSTAT1"
 			(at 50.8 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16275,7 +16133,7 @@
 		(instances
 			(project "cn105"
 				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "J2")
+					(reference "TSTAT1")
 					(unit 1)
 				)
 			)
@@ -16472,7 +16330,7 @@
 				)
 			)
 		)
-		(property "Value" "5V_CN105"
+		(property "Value" "5V_HVAC"
 			(at 132.08 236.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16845,7 +16703,7 @@
 				)
 			)
 		)
-		(property "Value" "5V_CN105"
+		(property "Value" "5V_HVAC"
 			(at 34.29 247.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16942,7 +16800,7 @@
 				)
 			)
 		)
-		(property "Value" "12V_CN105"
+		(property "Value" "12V_HVAC"
 			(at 43.18 230.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17147,7 +17005,7 @@
 		)
 		(uuid "d0d79d9b-8501-49d3-b45c-ac3076f12deb")
 	)
-	(label "TSTAT_ESP_TX"
+	(label "TSTAT_TX"
 		(at 78.74 251.46 180)
 		(effects
 			(font
@@ -17217,7 +17075,7 @@
 		)
 		(uuid "93e16c7e-09ac-4045-9a8b-1aeec99944cd")
 	)
-	(label "TSTAT_TX_5V"
+	(label "TSTAT_RX_5V"
 		(at 187.96 241.3 90)
 		(effects
 			(font
@@ -17237,7 +17095,7 @@
 		)
 		(uuid "7893337b-7534-4b16-bc1d-23450924ff98")
 	)
-	(label "TSTAT_RX_5V"
+	(label "TSTAT_TX_5V"
 		(at 193.04 241.3 90)
 		(effects
 			(font
@@ -17257,7 +17115,7 @@
 		)
 		(uuid "4663b98b-5b22-4976-aba9-b7c780d1efc4")
 	)
-	(label "TSTAT_ESP_TX"
+	(label "HVAC_TX"
 		(at 349.25 104.14 0)
 		(effects
 			(font
@@ -17266,26 +17124,6 @@
 			(justify left bottom)
 		)
 		(uuid "450f1f00-a464-4d35-a24c-bb3a4594dd20")
-	)
-	(wire
-		(pts
-			(xy 339.09 106.68) (xy 349.25 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ddd299db-cdce-4f2f-b29a-f10f3c0cb2da")
-	)
-	(label "TSTAT_ESP_RX"
-		(at 349.25 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5056e5bc-f29f-4ef2-9f7c-939ae99dab00")
 	)
 	(text "THERMOSTAT PORT (MHK2)"
 		(exclude_from_sim no)
@@ -17309,7 +17147,7 @@
 		)
 		(uuid "4d29d761-2d6c-4724-b0f5-4385cd3d5dc1")
 	)
-	(text "R15 (1k): series resistor into U5's B2 input.\nU5's Schmitt input does the 5 V -> 3.3 V\nstep for IO20 (UART RX)."
+	(text "R15 (1k): series resistor into U5's B2 input.\nU5's Schmitt input does the 5 V -> 3.3 V\nstep for IO11 (UART RX)."
 		(exclude_from_sim no)
 		(at 38.1 276.86 0)
 		(effects
@@ -17320,7 +17158,7 @@
 		)
 		(uuid "8d8d9728-8ee4-45db-b11f-d22a7d795e86")
 	)
-	(text "U5 (TXU0202, B side on 5V_CN105) drives the thermostat's\nRX at 5 V from IO19 and brings its TX back to IO20.\nC10 decouples VCCA, C8 VCCB. R14 keeps TX idle-high\nwhile the ESP boots. The firmware forwards packets."
+	(text "U5 (TXU0202, B side on 5V_HVAC) drives the thermostat's\nRX at 5 V from IO10 and brings its TX back to IO11.\nC10 decouples VCCA, C8 VCCB. R14 keeps TX idle-high\nwhile the ESP boots. The firmware forwards packets."
 		(exclude_from_sim no)
 		(at 88.9 283.21 0)
 		(effects
@@ -17491,7 +17329,7 @@
 				)
 			)
 		)
-		(property "Value" "5V_CN105"
+		(property "Value" "5V_HVAC"
 			(at 106.68 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17730,7 +17568,7 @@
 		)
 		(uuid "fb780f59-11cf-4073-b4e3-30604114ce5d")
 	)
-	(label "ESP_RX"
+	(label "HVAC_RX"
 		(at 86.36 81.28 180)
 		(effects
 			(font
@@ -17750,7 +17588,7 @@
 		)
 		(uuid "c1b52fe8-b015-47f7-8930-91179cceb6e5")
 	)
-	(label "CN105_TX_BUF"
+	(label "HVAC_TX_BUF"
 		(at 111.76 81.28 0)
 		(effects
 			(font
@@ -17793,7 +17631,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 152.4 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -17826,7 +17664,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C307331"
+			(at 152.4 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KB54PNC"
 			(at 152.4 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -18175,7 +18024,7 @@
 				)
 			)
 		)
-		(property "Value" "5V_CN105"
+		(property "Value" "5V_HVAC"
 			(at 106.68 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18414,7 +18263,7 @@
 		)
 		(uuid "3dd19d93-a288-4805-bb92-341c7bf91a75")
 	)
-	(label "TSTAT_ESP_RX"
+	(label "TSTAT_RX"
 		(at 86.36 256.54 180)
 		(effects
 			(font
@@ -18477,7 +18326,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 152.4 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -18510,7 +18359,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C307331"
+			(at 152.4 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KB54PNC"
 			(at 152.4 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -18743,7 +18603,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 215.9 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -18765,7 +18625,7 @@
 				)
 			)
 		)
-		(property "Description" "Bleeds 5V_CN105 to 0 V when the heat pump is unplugged, so the TXU0202 B sides see a defined zero"
+		(property "Description" "Bleeds 5V_HVAC to 0 V when the heat pump is unplugged, so the TXU0202 B sides see a defined zero"
 			(at 215.9 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -18776,7 +18636,18 @@
 				)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25741"
+			(at 215.9 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
 			(at 215.9 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -18824,7 +18695,7 @@
 				)
 			)
 		)
-		(property "Value" "5V_CN105"
+		(property "Value" "5V_HVAC"
 			(at 215.9 145.03 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18975,6 +18846,830 @@
 			(type default)
 		)
 		(uuid "5a8f8a05-9b2b-4a4f-8c39-1af1ce5569f7")
+	)
+	(wire
+		(pts
+			(xy 339.09 101.6) (xy 349.25 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d3050a0-df63-4a50-994c-c3a1e39668a0")
+	)
+	(label "HVAC_RX"
+		(at 349.25 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3f8e5e90-2aaa-4247-914d-9a25bd939bed")
+	)
+	(symbol
+		(lib_id "Device:LED_RAGB")
+		(at 287.02 170.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b4bbe322-a719-42c2-847f-fc6cff82b072")
+		(property "Reference" "MODE1"
+			(at 287.02 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MODE"
+			(at 287.02 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "cn105:LED_XINGLIGHT_XL-1615RGBC_1.6x1.5mm"
+			(at 287.02 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121441_XINGLIGHT-XL-1615RGBC-RF_C965840.pdf"
+			(at 287.02 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RGB LED, common anode: 1 R cathode, 2 anode, 3 G cathode, 4 B cathode"
+			(at 287.02 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C965840"
+			(at 287.02 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-1615RGBC-RF"
+			(at 287.02 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0b84af3d-f3aa-4522-81ed-32d18f1c6d6a")
+		)
+		(pin "2"
+			(uuid "ca1a0b95-8f9d-413c-adda-945148567332")
+		)
+		(pin "3"
+			(uuid "3a787de8-1374-41d7-ad5c-f1269f53e90e")
+		)
+		(pin "4"
+			(uuid "be12451e-d5bf-42a1-bfec-c219e5908bc6")
+		)
+		(instances
+			(project "cn105"
+				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
+					(reference "MODE1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 292.1 170.18) (xy 294.64 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40b55f35-f2f0-481b-95b0-d23d3c53b2f1")
+	)
+	(wire
+		(pts
+			(xy 294.64 170.18) (xy 294.64 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1edd9c2c-8a97-4a71-b3a5-d1af066b7fab")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 294.64 165.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "750b535f-6a28-4fb0-8331-fdb568d4444a")
+		(property "Reference" "#PWR83"
+			(at 294.64 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 294.64 161.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 294.64 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 294.64 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fc319557-0c15-4723-b1b1-6cafb04b4c4e")
+		)
+		(instances
+			(project "cn105"
+				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
+					(reference "#PWR83")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 271.78 160.02 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c51f8b27-0435-4be8-bc08-baea6d2508ca")
+		(property "Reference" "R8"
+			(at 271.78 157.48 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220"
+			(at 271.78 162.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 271.78 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 271.78 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25091"
+			(at 271.78 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF2200TCE"
+			(at 271.78 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1d74e7f0-18b7-48de-b62e-5873c0ad9102")
+		)
+		(pin "2"
+			(uuid "6064fa82-0481-4252-be60-f5d8fb4a1471")
+		)
+		(instances
+			(project "cn105"
+				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 267.97 160.02) (xy 265.43 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e6b5f5f-33a7-4582-b6e3-b70b0bcd8b49")
+	)
+	(label "LED_RED"
+		(at 265.43 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6a72a7c6-b2a6-43b1-acac-7e1a12a36cc3")
+	)
+	(wire
+		(pts
+			(xy 275.59 160.02) (xy 278.13 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "deaf8a26-a00f-43e3-b507-0c8249872ed2")
+	)
+	(wire
+		(pts
+			(xy 278.13 160.02) (xy 278.13 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a6874ba-aa79-4e55-aed7-ccd62c146e28")
+	)
+	(wire
+		(pts
+			(xy 278.13 165.1) (xy 281.94 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71566610-2aed-432f-afc7-dab2f0b6bd8d")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 271.78 170.18 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "25318810-73f9-4a00-a302-fc2b3c153045")
+		(property "Reference" "R19"
+			(at 271.78 167.64 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680"
+			(at 271.78 172.72 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 271.78 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 271.78 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25130"
+			(at 271.78 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF6800TCE"
+			(at 271.78 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "53202124-8ae9-4dc3-8db8-77b45a9453b5")
+		)
+		(pin "2"
+			(uuid "4b85da84-674e-4ec9-8974-b5b6c32f6051")
+		)
+		(instances
+			(project "cn105"
+				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 267.97 170.18) (xy 265.43 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d6fed05-1a8d-484b-850f-26f0a8368d3c")
+	)
+	(label "LED_GREEN"
+		(at 265.43 170.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "198d7063-9d78-4a06-a444-a5e12b7cf994")
+	)
+	(wire
+		(pts
+			(xy 275.59 170.18) (xy 281.94 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7ebcb8b-1483-4ccc-a7c5-ba660ada5f4f")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 271.78 180.34 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0b22965c-7e28-4332-8572-f3e282a82f96")
+		(property "Reference" "R9"
+			(at 271.78 177.8 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100"
+			(at 271.78 182.88 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 271.78 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 271.78 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25076"
+			(at 271.78 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1000TCE"
+			(at 271.78 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2a940c26-9c28-4e48-8fff-3fe05e89b4cf")
+		)
+		(pin "2"
+			(uuid "443b7866-ce65-45bc-b2bc-949efe7f271d")
+		)
+		(instances
+			(project "cn105"
+				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 267.97 180.34) (xy 265.43 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3314055-9eec-4a5e-ad4d-85c3c40e1ce3")
+	)
+	(label "LED_BLUE"
+		(at 265.43 180.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c94cfa18-25d5-448e-ba8e-60065c840ec2")
+	)
+	(wire
+		(pts
+			(xy 275.59 180.34) (xy 278.13 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1b984fa-5db9-47f3-a258-761e8d157048")
+	)
+	(wire
+		(pts
+			(xy 278.13 180.34) (xy 278.13 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42648733-8ef4-4ebf-afdd-f5b881aa0ce6")
+	)
+	(wire
+		(pts
+			(xy 278.13 175.26) (xy 281.94 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "695aeef7-d980-4f91-abb3-7f5f02a9546a")
+	)
+	(text "MODE1: RGB LED, common anode to +3V3,\nreplaces HEAT1/COOL1. A colour is on\nwhen its GPIO is LOW; PWM all three.\nR8/R19/R9: max ~6 / ~1 / ~5 mA (R/G/B)."
+		(exclude_from_sim no)
+		(at 255.27 199.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "84072f39-ca60-4b01-b650-e87b7ccdc884")
+	)
+	(no_connect
+		(at 308.61 101.6)
+		(uuid "171e7d7b-a523-47ee-bb98-f2d4f3847db9")
+	)
+	(wire
+		(pts
+			(xy 308.61 111.76) (xy 306.07 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4dd7b148-e66c-452b-aaa7-dd24a4b35725")
+	)
+	(label "TSTAT_TX"
+		(at 306.07 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1ff1c067-4f17-497d-addb-3d48fd6001d2")
+	)
+	(wire
+		(pts
+			(xy 308.61 114.3) (xy 306.07 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c028270-3057-4d4d-994d-d897af52c116")
+	)
+	(label "TSTAT_RX"
+		(at 306.07 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cbdd9803-77b8-4dbc-a915-22613e2c4fa0")
+	)
+	(wire
+		(pts
+			(xy 308.61 104.14) (xy 306.07 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64597eca-2801-489e-a88e-e1bedce8f022")
+	)
+	(label "LED_PWR"
+		(at 306.07 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5c1fd66a-9611-4358-b255-0bab006f9e95")
+	)
+	(label "LED_RED"
+		(at 349.25 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "db45e9fa-8fbf-446b-a81f-d0fa1c14ca49")
+	)
+	(wire
+		(pts
+			(xy 375.92 81.28) (xy 386.08 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75301283-62f0-4728-a2ce-0fbf036f18db")
+	)
+	(no_connect
+		(at 339.09 83.82)
+		(uuid "484b25da-dc5a-4a78-81b7-b1fe7b4af5b9")
+	)
+	(wire
+		(pts
+			(xy 339.09 106.68) (xy 349.25 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c49669c-4aae-4f7e-affd-95ee954e2796")
+	)
+	(label "DEBUG_RX"
+		(at 349.25 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dfd1d555-f5ba-4fd0-91f2-1da7a725fe89")
+	)
+	(no_connect
+		(at 339.09 111.76)
+		(uuid "5e708ec4-dab5-4b67-a6c1-e749dfecd131")
+	)
+	(no_connect
+		(at 339.09 114.3)
+		(uuid "5868f79b-2217-4b5c-8a00-61c1929b6420")
+	)
+	(wire
+		(pts
+			(xy 308.61 93.98) (xy 306.07 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8a261a6-4bc3-4fd3-9fc7-1c35beb89def")
+	)
+	(label "LED_GREEN"
+		(at 306.07 93.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "95e90b1d-7eda-49f9-b27f-d3e85a2204be")
+	)
+	(wire
+		(pts
+			(xy 308.61 91.44) (xy 306.07 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0a1018c-f09e-41c3-94b0-eba3e51010ac")
+	)
+	(label "LED_BLUE"
+		(at 306.07 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "82f11552-6e21-44ac-82f9-78d4fcb0f5b6")
 	)
 	(sheet_instances
 		(path "/"

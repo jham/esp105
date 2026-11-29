@@ -45,8 +45,8 @@
         },
         "silk_line_width": 0.15,
         "silk_text_italic": false,
-        "silk_text_size_h": 1.0,
-        "silk_text_size_v": 1.0,
+        "silk_text_size_h": 0.8,
+        "silk_text_size_v": 0.8,
         "silk_text_thickness": 0.15,
         "silk_text_upright": false,
         "zones": {
@@ -578,7 +578,7 @@
       },
       {
         "netclass": "Power",
-        "pattern": "5V_CN105"
+        "pattern": "5V_HVAC"
       },
       {
         "netclass": "Power",
@@ -586,7 +586,7 @@
       },
       {
         "netclass": "Power",
-        "pattern": "12V_CN105"
+        "pattern": "12V_HVAC"
       }
     ]
   },

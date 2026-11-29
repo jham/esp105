@@ -6,10 +6,10 @@ Open work as of 2026-11-26. Board 0.3.0 (tag `v0.3.0`) is ordered and not yet re
 
 The schematic, BOM and `hardware/README.md` ("Changes since 0.4.0") have it; ERC 0. Still to do:
 
-1. **Layout (hands-on, in the PCB editor).** Press `F8` and let it replace CN105's footprint (Grove socket → JST PA S05B-PASK-2) and the heat pump translator's (SOT-23-5 → VSSOP-8, every pad changes). The U parts are renumbered too (translators U4/U5, USB ESD array U3); F8 carries that over. R3 goes. Place J2 (TSTAT), U5, C8, C9, C10, R14, R15, R17, R18 and D5, and route them plus the new U3. The README's "Layout (still to do)" list has the placement notes; the two JST headers plus the USB-C may not all fit on the bottom edge.
+1. **Layout (hands-on, in the PCB editor).** Press `F8` and let it replace HVAC1's (was CN105) footprint (Grove socket → JST PA S05B-PASK-2) and the heat pump translator's (SOT-23-5 → VSSOP-8, every pad changes). The U parts are renumbered too (translators U4/U5, USB ESD array U3); F8 carries that over. R3 goes. Place TSTAT1 (was J2), U5, C8, C9, C10, R14, R15, R17, R18 and D5, and route them plus the new U3. HEAT1 and COOL1 are replaced by the RGB LED MODE1 plus R19 (R8 and R9 change value). The README's "Layout (still to do)" list has the placement notes; the two JST headers plus the USB-C may not all fit on the bottom edge.
 2. **Cable.** The heat pump now needs a straight 5-wire CN105-to-CN105 cable (JST PAP-05V-S both ends) instead of the Serin Grove cable.
-3. **Firmware.** Neither firmware drives the thermostat port. The ESPHome route is the mUART component `mitsubishi_itp` with `uart_thermostat` on IO19 (TX) / IO20 (RX), 2400 baud, even parity; it replaces the echavet CN105 component the Wi-Fi firmware uses now. The Matter firmware would need its own forwarding.
-4. **Bench testing without the heat pump:** the TXU0202 B sides run from `5V_CN105`, so on USB power alone both ports are switched off. To scope the UARTs on the bench, feed 5 V into `5V_CN105` (CN105 pin 3) as well.
+3. **Firmware.** The next board moves the heat pump UART to TX GPIO19 / RX GPIO18 (0.3.0 and 0.4.0: TX GPIO6 / RX GPIO7), and replaces the HEAT/COOL LEDs (GPIO22/21, on when high) with an RGB LED on GPIO16 red / GPIO3 green / GPIO2 blue, on when low, and moves the PWR LED from GPIO23 to GPIO7. J1 moves to GPIO21 (TX) / GPIO20 (RX), so a J1 log needs its own `uart` there (ESPHome: `rgb` light on three inverted `ledc` outputs). So both firmwares need a per-board pin and LED setting (an ESPHome substitution; a build option in `software/matter/main/board.h`) before they run on it. Neither firmware drives the thermostat port. The ESPHome route is the mUART component `mitsubishi_itp` with `uart_thermostat` on IO10 (TX) / IO11 (RX), 2400 baud, even parity; it replaces the echavet CN105 component the Wi-Fi firmware uses now. The Matter firmware would need its own forwarding.
+4. **Bench testing without the heat pump:** the TXU0202 B sides run from `5V_HVAC`, so on USB power alone both ports are switched off. To scope the UARTs on the bench, feed 5 V into `5V_HVAC` (HVAC1 pin 3) as well.
 5. **Unknown:** whether the MHK2 receiver draws from the 12 V or the 5 V pin. Both are passed through; check the receiver's current draw on the bench once boards exist.
 
 ## 2. Before the next order
@@ -22,7 +22,7 @@ The schematic, BOM and `hardware/README.md` ("Changes since 0.4.0") have it; ERC
     - SOT-23-6 (U4 on 0.3.0: the SRV05-4, now U3)
     - KENTO 0805 LEDs (`LED0805-R-RD`)
   - The NationStar red LED (`LED0805-RD`) numbers its pads the same way KiCad does.
-  - `hardware/tools/export_jlcpcb.py` applies no rotation corrections yet. Add them, check each part against EasyEDA's pad numbering, and include the new D4 and D5 (also SOT-23), F1 and the TXU0202s U4/U5 (VSSOP-8).
+  - `hardware/tools/export_jlcpcb.py` applies no rotation corrections yet. Add them, check each part against EasyEDA's pad numbering, and include the new D4 and D5 (also SOT-23), F1, the TXU0202s U4/U5 (VSSOP-8) and MODE1 (EasyEDA's footprint for C965840 has pin 1 in the opposite corner to ours, so expect 180°).
   - EasyEDA footprint data: `https://easyeda.com/api/products/<LCSC>/components?version=6.5.42`. It needs a browser User-Agent. Pads are the `PAD~` lines in `dataStr.shape`, in units of 10 mil.
 - **Extended parts:** D4 and F1 are extended parts at JLCPCB, so each adds a loading fee. Check stock with `hardware/tools/jlc_stock.py`.
 - **J1:** it is marked DNP, so it stays out of the BOM and placement file. Check that it does.
@@ -37,7 +37,7 @@ The schematic, BOM and `hardware/README.md` ("Changes since 0.4.0") have it; ERC
   - Doc-only notes that apply to the boards as built go on branch `release/v0.3.0` (from tag `v0.3.0`) and on `main`. Commit on `main`, then cherry-pick to the release branch. The branch can't be called `v0.3.0`, because that clashes with the tag.
   - Design fixes go on `main` only.
 - Flash `software/wifi/esp105.yaml` and check the firmware on real hardware:
-  - UART1 on GPIO6/7 at 2400 8E1
+  - UART1 on GPIO6 (TX) / GPIO7 (RX) at 2400 8E1 (0.3.0 pins)
   - the PWR, HEAT and COOL LEDs
   - BOOT short-press toggling the LEDs
   - OTA
@@ -62,7 +62,7 @@ The schematic, BOM and `hardware/README.md` ("Changes since 0.4.0") have it; ERC
 - Don't edit a KiCad file while its editor has it open. Check for lock files first: `find hardware -maxdepth 1 -name '*.lck'`.
 - Board versions are semver (tags `v<version>`), never "rev A/B". Setting a version (`/bump-version`, tags it) is separate from ordering (`/order`, which bumps first only if the design changed since the last tag).
 - Never write JLCPCB order numbers anywhere in this public repo.
-- Every power net name includes its voltage (`5V_USB_IN`, `5V_USB`, `5V_CN105`, `+5V`, `+3V3`), never a bare `VBUS`.
+- Every power net name includes its voltage (`5V_USB_IN`, `5V_USB`, `5V_HVAC`, `+5V`, `+3V3`), never a bare `VBUS`.
 - `software/wifi/secrets.yaml` is git-ignored and is never committed. The template is `secrets.example.yaml`.
 - Licenses: CERN-OHL-P-2.0 for hardware, Apache-2.0 for software.
 

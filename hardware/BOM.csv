@@ -11,7 +11,7 @@ D1,1,1N5819WS,SOD-323,1N5819WS,C191023,Schottky from USB 5V_USB into the +5V rai
 Q1,1,AO3401A,SOT-23,Alpha & Omega AO3401A,C15127,P-channel MOSFET passing CN105 5 V to the +5V rail (~30 mV drop); gate tied to 5V_USB so USB switches it off. JLCPCB basic part
 PWR1,1,PWR LED (green),0805,Hubei KENTO KT-0805G,C2297,Green power/status LED on IO7 (net LED_PWR; IO23 up to 0.4.0)
 MODE,1,MODE LED (RGB),"1615 (1.6 x 1.5 mm), 4 pads",XINGLIGHT XL-1615RGBC-RF,C965840,"Common-anode RGB status LED replacing HEAT1/COOL1: 1 R cathode (R8 to IO16, LED_RED), 2 anode (+3V3), 3 G cathode (R19 to IO3, LED_GREEN), 4 B cathode (R9 to IO2, LED_BLUE). On when the GPIO is low. Footprint cn105:LED_XINGLIGHT_XL-1615RGBC_1.6x1.5mm. JLCPCB extended part"
-R1 R6 R11 R12 R14,5,10k,0402,UNI-ROYAL 0402WGF1002TCE,C25744,EN pull-up / TX idle pull-ups (R6 heat pump, R14 thermostat) / IO8 and IO9 strapping pull-ups
+R1 R6 R11 R12 R14 R20 R21,7,10k,0402,UNI-ROYAL 0402WGF1002TCE,C25744,EN pull-up / TX idle pull-ups (R6 heat pump, R14 thermostat) / IO8 and IO9 strapping pull-ups / 5 V pull-ups on the incoming data pins (R20 HVAC pin 4, R21 TSTAT pin 5)
 R10 R18,2,100k,0402,UNI-ROYAL 0402WGF1003TCE,C25741,"R10: Q1 gate pull-down (FET on when no USB). R18: bleeds 5V_HVAC to 0 V when the heat pump is unplugged, so the TXU0202s see a defined zero on their B supply (~50 uA while running)"
 R4 R5,2,5.1k,0402,UNI-ROYAL 0402WGF5101TCE,C25905,USB-C CC pull-downs
 R2 R15,2,1k,0603,UNI-ROYAL 0603WAF1001T5E,C21190,"In series with the TXU0202 B2 inputs (heat pump TX into U4, thermostat TX into U5), limiting ESD or miswiring current. Kept 0603 for pulse handling at the connector. JLCPCB basic part"

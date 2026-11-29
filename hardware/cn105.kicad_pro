@@ -262,7 +262,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "A"
+      "sch_revision": "0.4.0"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -734,7 +734,7 @@
         "uuid": "42f201f1-a0b0-468b-a0b2-8537d20ed645"
       }
     ],
-    "used_designators": "#FLG1-4,#PWR1-40,BOOT1,C1-6,CN1,COOL1,D1-2,H1-3,HEAT1,PWR1,R1-9,RESET1,U1-3,USB\\-C1",
+    "used_designators": "#FLG1-4,#PWR1-40,BOOT1,C1-6,CN1,COOL1,D1-2,H1-3,HEAT1,HVAC1,MODE1,PWR1,R1-9,RESET1,TSTAT1,U1-3,USB\\-C1",
     "variants": []
   },
   "sheets": [

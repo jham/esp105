@@ -46,7 +46,7 @@ the 12 V pin; see the changes sections.)
 | 1 | 12 V | Nothing on this board; passed straight through to pin 1 of the thermostat port |
 | 2 | GND | Ground |
 | 3 | 5 V | Powers the whole board, and pin 3 of the thermostat port |
-| 4 | TX from the heat pump (5 V logic) | Goes through R2 (1k) into U4's B2 input; U4 (TXU0202) translates it to 3.3 V on ESP IO18 (UART RX, net `HVAC_RX`) |
+| 4 | TX from the heat pump (5 V logic) | Pulled up to `5V_HVAC` by R20 (10k) in case the heat pump only pulls it low (open collector), then through R2 (1k) into U4's B2 input; U4 (TXU0202) translates it to 3.3 V on ESP IO18 (UART RX, net `HVAC_RX`) |
 | 5 | RX into the heat pump | Driven by U4's other channel from ESP IO19 (UART TX, net `HVAC_TX`), through R13 (100 Ω), so the heat pump gets a real 5 V signal. R6 holds IO19 high while the ESP is still booting so the heat pump never sees garbage. |
 
 U4 is a TI TXU0202: a two-channel level translator with one channel each way, Schmitt-trigger
@@ -66,7 +66,9 @@ of an MHK2 wireless thermostat (MIFH2), whose own cable then plugs into this boa
 heat pump. On this port the board plays the heat pump, so the data pins are mirrored: pin 4 is
 driven by U5 (a second TXU0202, wired like U4, with input IO10 (`TSTAT_TX`), idle pull-up R14 and
 series resistor R17) and pin 5 comes back through R15 (1k) and U5's other channel to IO11
-(`TSTAT_RX`). C10 and C8
+(`TSTAT_RX`). R21 (10k) pulls pin 5 up to `5V_HVAC`, as a heat pump's input would be: it idles
+high with no thermostat plugged in (U5's 5 MΩ input pull-down alone would hold IO11 low, a
+permanent UART break), and it works whether the thermostat's TX is push-pull or open collector. C10 and C8
 decouple U5. D5 clamps ESD on both. Pins 1 (12 V) and 3
 (5 V) pass straight through from CN105, so the receiver gets the same supply it would get from the
 heat pump. The firmware runs a second UART on IO10 (TX) / IO11 (RX) (2400 baud, 8E1) and forwards packets
@@ -256,6 +258,11 @@ These are in the schematic only. The next version bump turns this section into "
 
 ### Circuit
 
+- **Pull-ups on the incoming data pins.** R20 (10k, C25744) pulls HVAC pin 4 (`HVAC_TX_5V`, the heat
+  pump's TX) and R21 pulls TSTAT pin 5 (`TSTAT_TX_5V`, the thermostat's TX) up to `5V_HVAC`. CN105
+  lines are often described as needing 10k pull-ups to 5 V (SwiCago's HeatPump notes), so this
+  covers an open-collector TX on either side; with a push-pull TX they draw 0.5 mA when low. R21
+  also keeps the thermostat UART idle-high when nothing is plugged into TSTAT.
 - **Connectors, buttons and nets renamed:** the heat pump header CN105 is now HVAC, the thermostat
   header J2 is now TSTAT, RESET1/BOOT1 are now RESET/BOOT, and MODE1 is now MODE. These references have no number,
   so the silkscreen reads as a plain label. The heat pump's UART nets now match the `TSTAT_*` ones:
@@ -368,6 +375,9 @@ These are in the schematic only. The next version bump turns this section into "
   caps right at its VCCA (pin 3) and VCCB (pin 7): C9/C6 for U4, C10/C8 for U5.
 - `5V_HVAC` now also goes to U4 and U5 pin 7 (VCCB), not only to Q1. R18 can go anywhere on
   that net.
+- R20 and R21 (10k, 0402) are new: R20 from `HVAC_TX_5V` (HVAC pin 4) and R21 from `TSTAT_TX_5V`
+  (TSTAT pin 5) to `5V_HVAC`. Place each near its header pin or its 1k series resistor (R2, R15);
+  either side of D4/D5 is fine.
 
 ## Changes from 0.3.0 to 0.4.0
 

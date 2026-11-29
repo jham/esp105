@@ -10885,7 +10885,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5dc70c67-f090-47bd-a654-400e55777ed4")
-		(property "Reference" "RESET1"
+		(property "Reference" "RESET"
 			(at 279.4 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10970,7 +10970,7 @@
 		(instances
 			(project "cn105"
 				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "RESET1")
+					(reference "RESET")
 					(unit 1)
 				)
 			)
@@ -11218,7 +11218,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "68d79c8f-16ed-4412-83fe-123a4f2aae80")
-		(property "Reference" "HVAC1"
+		(property "Reference" "HVAC"
 			(at 50.8 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11312,7 +11312,7 @@
 		(instances
 			(project "cn105"
 				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "HVAC1")
+					(reference "HVAC")
 					(unit 1)
 				)
 			)
@@ -13154,7 +13154,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d23be425-f45e-4064-bc82-c2b4dc505a64")
-		(property "Reference" "BOOT1"
+		(property "Reference" "BOOT"
 			(at 279.4 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13239,7 +13239,7 @@
 		(instances
 			(project "cn105"
 				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "BOOT1")
+					(reference "BOOT")
 					(unit 1)
 				)
 			)
@@ -14463,7 +14463,7 @@
 		)
 		(uuid "db550df4-c35d-4165-9ee7-69e439acba97")
 	)
-	(text "R13 limits current into U4's output from ESD, a short or a miswired cable.\nD4 clamps ESD on both CN105 data pins (5 V working voltage, common anode).\nPlace D4 right at HVAC1 with a short ground return."
+	(text "R13 limits current into U4's output from ESD, a short or a miswired cable.\nD4 clamps ESD on both CN105 data pins (5 V working voltage, common anode).\nPlace D4 right at HVAC with a short ground return."
 		(exclude_from_sim no)
 		(at 153.67 91.44 0)
 		(effects
@@ -16039,7 +16039,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "30e39a92-f5b3-4e58-ae6f-799ef6c81947")
-		(property "Reference" "TSTAT1"
+		(property "Reference" "TSTAT"
 			(at 50.8 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16133,7 +16133,7 @@
 		(instances
 			(project "cn105"
 				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "TSTAT1")
+					(reference "TSTAT")
 					(unit 1)
 				)
 			)
@@ -18878,7 +18878,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b4bbe322-a719-42c2-847f-fc6cff82b072")
-		(property "Reference" "MODE1"
+		(property "Reference" "MODE"
 			(at 287.02 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18968,7 +18968,7 @@
 		(instances
 			(project "cn105"
 				(path "/42f201f1-a0b0-468b-a0b2-8537d20ed645"
-					(reference "MODE1")
+					(reference "MODE")
 					(unit 1)
 				)
 			)
@@ -19504,7 +19504,7 @@
 		)
 		(uuid "695aeef7-d980-4f91-abb3-7f5f02a9546a")
 	)
-	(text "MODE1: RGB LED, common anode to +3V3,\nreplaces HEAT1/COOL1. A colour is on\nwhen its GPIO is LOW; PWM all three.\nR8/R19/R9: max ~6 / ~1 / ~5 mA (R/G/B)."
+	(text "MODE: RGB LED, common anode to +3V3,\nreplaces HEAT1/COOL1. A colour is on\nwhen its GPIO is LOW; PWM all three.\nR8/R19/R9: max ~6 / ~1 / ~5 mA (R/G/B)."
 		(exclude_from_sim no)
 		(at 255.27 199.39 0)
 		(effects

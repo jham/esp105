@@ -13,6 +13,10 @@ Run the commands on this page from this folder, `software/wifi/`.
 | `esp105.yaml` | The device configuration. Pin map, heat pump settings, LEDs, button, diagnostics. |
 | `secrets.example.yaml` | Template for `secrets.yaml`, which holds the Wi-Fi credentials and keys and is git-ignored. |
 | `nanoc6.yaml` | Test build for an M5Stack NanoC6 with a simulated heat pump; see "Testing without a heat pump". |
+| `web/www.js` | The local web page's code, served by the board: ESPHome's page with the °F climate card change. Generated; do not edit. |
+| `web/make_web_page.py` | Generates `web/www.js` from the page bundled with the installed ESPHome. |
+| `temperature_units.h` | Celsius and Fahrenheit conversions for the temperature readouts and setpoint. |
+| `components/cn105_caps/` | Asks the indoor unit what it supports and shows the answer in the web page's Capabilities box. |
 | `components/cn105_sim/` | The simulated heat pump used by `nanoc6.yaml`. |
 
 The configuration is pinned to ESPHome 2025.11 or later and to the CN105 component release
@@ -25,6 +29,45 @@ climate entity (mode, target temperature, fan, vertical swing) plus a vertical v
 that not every indoor unit reports, such as compressor frequency, outside temperature, input power,
 energy, i-see and the horizontal vane, are present but disabled by default; enable the ones your
 unit supports in Home Assistant.
+
+**Temperatures.** The climate entity carries the room temperature and the setpoint, in
+Celsius; Home Assistant converts them with its own unit setting. For the local web page, whose
+climate card only shows Celsius, there are two more entities:
+
+- "Room temperature" shows the room reading as text, in °C or °F.
+- "Fahrenheit" switches that readout to °F and adds "Target temperature (°F)", a setpoint in
+  whole °F. It survives a reboot. Flipping it restarts the board, about 20 seconds with the
+  heat pump left running, so the web page and Home Assistant see the °F setpoint appear or
+  disappear.
+- In °F mode the web page's climate card shows its target as plain text in Celsius instead
+  of a slider, so the card shows the real Celsius values the unit uses and the °F rows are the
+  ones to set. This is a change to the page only; Home Assistant is not affected.
+
+In °F both use the mapping Mitsubishi remotes use, the same as the CN105 component's
+`fahrenheit_compatibility: standard` mode: 72 °F sets 22.5 °C and reads back as 72 °F.
+
+The climate setpoint moves in 0.5 °C steps. Units that only take whole degrees report that in
+the Capabilities box (Half-degree setpoints: "no (whole degrees only)"), and the CN105 component rounds down for
+them.
+
+**Capabilities.** Once the heat pump link is up, the board asks the indoor unit what it
+supports (the CN105 "0xC9" request) and shows the answer in a Capabilities box on the web
+page, and as diagnostic sensors in Home Assistant:
+
+| Row | From |
+|---|---|
+| Modes | Which of heat, dry, fan and auto the unit offers; cool is always there. |
+| Fan speeds | The number of fixed speeds, and whether it has auto fan. |
+| Vanes | Vertical vane and swing from the reply; horizontal vane from the unit's settings reports. |
+| Setpoint ranges | The cool/dry, heat and auto ranges, if the unit reports extended ranges; also in °F when the Fahrenheit switch is on. |
+| Half-degree setpoints | From the unit's settings reports, not the reply. |
+| Other features | i-see, installer settings, test mode, a dry-mode setpoint and the like. |
+| Capability reply | The raw reply in hex, to compare against the protocol notes. |
+
+The unit does not report its model number; nothing on CN105 does. Some units never answer
+the request. The box then says "no reply to 0xC9" and the rows that come from settings reports
+are still filled in. The request is sent once per boot, only while the line is quiet, and the
+board only listens to the CN105 component's traffic otherwise.
 
 **LEDs.**
 
@@ -120,7 +163,9 @@ The simulator answers the handshake and every request the CN105 component makes,
 the changes it is sent. It also runs a crude room model. While the unit heats or cools, the room
 moves 0.5 °C towards the setpoint every 20 seconds, and the unit reports itself as operating. Once
 the room reaches the setpoint the unit goes idle, and the room drifts back to 21 °C. It starts
-switched off, in COOL, at 22 °C.
+switched off, in COOL, at 22 °C. It takes half-degree setpoints, and it answers the
+capabilities request as a heat pump with all five modes, five fan speeds plus auto, vertical
+vane and swing, a dry-mode setpoint, and extended setpoint ranges of 16–31 °C.
 
 To flash it, set up `secrets.yaml` as for the real board, plug in the NanoC6 and run:
 
@@ -140,12 +185,31 @@ Things to check:
    unit goes idle and the LED dims.
 4. **Other controls.** Try COOL, DRY, AUTO and FAN_ONLY, the fan speeds, swing and the vertical
    vane select. Each change shows up as a `cn105_sim: Set:` line.
-5. **Local web page, OTA and buttons.** Open `http://esp105-nanoc6.local`, update over the
+5. **Capabilities.** A few seconds after the heat pump link comes up, the log shows `cn105_sim: Capabilities
+   request`, and the web page's Capabilities box fills in.
+6. **Local web page, OTA and buttons.** Open `http://esp105-nanoc6.local`, update over the
    network with `--device esp105-nanoc6.local`, and press the NanoC6's button to turn the LEDs
    off and on.
 
 When you are done, erase the NanoC6 or flash it with something else; it shows up in Home
 Assistant as its own device.
+
+## Local web page
+
+The board serves its whole web page itself, so it works without internet access. Only the
+small icons beside each entity come from the internet (api.iconify.design); offline they
+are simply missing.
+
+The page's code, `web/www.js`, is ESPHome's own page (from the
+[esphome-webserver](https://github.com/esphome/esphome-webserver) project, MIT license, see
+`web/LICENSE-esphome-webserver`) with one change to the climate card. After upgrading
+ESPHome, regenerate it so the page matches the new firmware:
+
+```bash
+.venv/bin/python web/make_web_page.py
+```
+
+It stops with an error if the new page code no longer has the spot the change applies to.
 
 ## Using a room temperature sensor
 

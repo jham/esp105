@@ -22,6 +22,13 @@ static constexpr uint8_t kConnect = 0x5A;
 static constexpr uint8_t kConnectInstaller = 0x5B;
 static constexpr uint8_t kSetAck = 0x61;
 static constexpr uint8_t kInfoResponse = 0x62;
+static constexpr uint8_t kIdentifyResponse = 0x7B;
+
+// Base capabilities (0xC9) the simulator reports, laid out as in the muart-group protocol notes:
+// auto mode supported; heat, dry and fan allowed; vertical vane with swing; five fan speeds
+// plus auto; extended setpoint ranges of 16-31 C for cool/dry, heat and auto.
+static constexpr uint8_t kCapabilities[16] = {0xC9, 0x03, 0x00, 0x20, 0x00, 0x14, 0x87, 0x75,
+                                              0x8C, 0x25, 0xA0, 0xBE, 0xA0, 0xBE, 0xA0, 0xBE};
 
 // Modes
 static constexpr uint8_t kHeat = 0x01;
@@ -132,8 +139,16 @@ void Cn105Sim::handle_packet_() {
   uint8_t reply[16] = {};
 
   switch (type) {
-    case kConnect:
     case kConnectInstaller:
+      if (this->buf_[4] >= 1 && data[0] == 0xC9) {
+        // Identify request for the base capabilities: answer with a fixed 0xC9 block.
+        ESP_LOGI(TAG, "Capabilities request (0xC9, %u-byte request)", this->buf_[4]);
+        this->reply_(kIdentifyResponse, kCapabilities, sizeof(kCapabilities));
+        break;
+      }
+      // Otherwise the installer handshake (0x5B CA 01)
+      [[fallthrough]];
+    case kConnect:
       ESP_LOGI(TAG, "Handshake (0x%02X)", type);
       reply[0] = 0x00;
       this->reply_(type + 0x20, reply, 1);  // 0x7A / 0x7B

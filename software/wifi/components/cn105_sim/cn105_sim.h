@@ -2,7 +2,8 @@
 // Copyright 2026 Jeff Hamilton. SPDX-License-Identifier: Apache-2.0
 //
 // It answers the handshake, the info requests the CN105 component polls (settings, room
-// temperature, status, standby and the rest with empty blocks) and set commands, and runs a
+// temperature, status, standby and the rest with empty blocks), the 0xC9 capabilities
+// request, and set commands with half-degree setpoints, and runs a
 // crude room model: while the unit heats or cools, the room moves 0.5 degrees towards the
 // setpoint every update interval; otherwise it drifts back to `room_temperature`.
 

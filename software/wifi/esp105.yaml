@@ -14,7 +14,7 @@ substitutions:
   name: esp105
   friendly_name: ESP105
   board_version: "0.3.0"
-  firmware_version: "0.1.0"
+  firmware_version: "0.2.0"
   # Brightness of HEAT/COOL when the unit is in that mode but not running (0-1, gamma corrected)
   led_dim: "0.3"
 
@@ -159,6 +159,9 @@ climate:
       disabled_by_default: true
     compressor_frequency_sensor:
       name: Compressor frequency
+      # Multi-head system: the outdoor unit's compressor is shared, so report its frequency
+      # even while this indoor unit is idle. Set false on noisy single-head PAA/PUZ units.
+      report_when_idle: true
       entity_category: diagnostic
       disabled_by_default: true
     outside_air_temperature_sensor:

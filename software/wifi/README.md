@@ -29,6 +29,9 @@ climate entity (mode, target temperature, fan, vertical swing) plus a vertical v
 that not every indoor unit reports, such as compressor frequency, outside temperature, input power,
 energy, i-see and the horizontal vane, are present but disabled by default; enable the ones your
 unit supports in Home Assistant.
+Compressor frequency is reported even while this indoor unit is idle, since on a multi-head
+system the outdoor unit runs for the other heads too (`report_when_idle: true`). On a noisy
+single-head unit such as a PAA/PUZ, set it to `false` to read 0 Hz while idle.
 
 **Temperatures.** The climate entity carries the room temperature and the setpoint, in
 Celsius; Home Assistant converts them with its own unit setting. For the local web page, whose

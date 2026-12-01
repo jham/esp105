@@ -1,6 +1,6 @@
 # To do
 
-Open work as of 2026-12-01. Board 0.3.0 (tag `v0.3.0`) arrived on 2026-11-30; bring-up has started (section 3). Board 0.4.0 (R13, D4, F1, J1; see "Changes from 0.3.0 to 0.4.0" in `hardware/README.md`) is tagged `v0.4.0` and was never ordered. Board 0.5.0 (thermostat port, TXU0202 translators on both ports, RGB LED, moved UART pins; see "Changes from 0.4.0 to 0.5.0") is tagged `v0.5.0` and was never ordered. Board 0.6.0 (the same circuit with the corrected JST PA footprint and a board widened to 46.0 mm; see "Changes from 0.5.0 to 0.6.0") is laid out, committed and tagged `v0.6.0`, but not ordered.
+Open work as of 2026-12-01. Board 0.3.0 (tag `v0.3.0`) arrived on 2026-11-30; bring-up has started (section 3). Board 0.4.0 (R13, D4, F1, J1; see "Changes from 0.3.0 to 0.4.0" in `hardware/README.md`) is tagged `v0.4.0` and was never ordered. Board 0.5.0 (thermostat port, TXU0202 translators on both ports, RGB LED, moved UART pins; see "Changes from 0.4.0 to 0.5.0") is tagged `v0.5.0` and was never ordered. Board 0.6.0 (the same circuit with the corrected JST PA footprint and a board widened to 46.0 mm; see "Changes from 0.5.0 to 0.6.0") is tagged `v0.6.0`. Board 0.6.1 (the same board; the placement file now carries JLC rotation corrections; see "Changes from 0.6.0 to 0.6.1") is tagged `v0.6.1`, but not ordered.
 
 ## 1. Thermostat port (MHK2 proxy) and TXU0202 translators
 
@@ -13,17 +13,10 @@ Boards 0.5.0 and 0.6.0 have it, laid out and checked (`hardware/README.md`, "Cha
 
 ## 2. Before the next order
 
-- **Version number:** 0.6.0 is set and tagged (`v0.6.0`). The `/order` skill (`.claude/skills/order/SKILL.md`) orders it as it is if the design files haven't changed since the tag; any later design change makes it run `/bump-version` (`.claude/skills/bump-version/SKILL.md`) first.
-- **Rotations in the placement file:** JLCPCB's engineers had to correct 10 parts on the 0.3.0 order: Q1, U3, U4, PWR1, COOL1, HEAT1, C5, R6, BOOT1 and RESET1.
-  - JLCPCB's zero rotation is 180° off from KiCad's for these packages:
-    - SOT-23 (Q1)
-    - SOT-23-5 (U3 on 0.3.0: the 74AHCT1G125, gone from later boards; U2 is also SOT-23-5 but was not flagged)
-    - SOT-23-6 (U4 on 0.3.0: the SRV05-4, now U3)
-    - KENTO 0805 LEDs (`LED0805-R-RD`)
-  - The NationStar red LED (`LED0805-RD`) numbers its pads the same way KiCad does.
-  - `hardware/tools/export_jlcpcb.py` applies no rotation corrections yet. Add them, check each part against EasyEDA's pad numbering, and include the new D4 and D5 (also SOT-23), F1, the TXU0202s U4/U5 (VSSOP-8) and MODE (EasyEDA's footprint for C965840 has pin 1 in the opposite corner to ours, so expect 180°).
-  - EasyEDA footprint data: `https://easyeda.com/api/products/<LCSC>/components?version=6.5.42`. It needs a browser User-Agent. Pads are the `PAD~` lines in `dataStr.shape`, in units of 10 mil.
-- **Extended parts:** D4 and F1 are extended parts at JLCPCB, so each adds a loading fee. Check stock with `hardware/tools/jlc_stock.py`.
+- **Version number:** 0.6.1 is set and tagged (`v0.6.1`). The `/order` skill (`.claude/skills/order/SKILL.md`) orders it as it is if the design files haven't changed since the tag; any later design change makes it run `/bump-version` (`.claude/skills/bump-version/SKILL.md`) first.
+- **Rotations in the placement file:** done in 0.6.1. `hardware/tools/export_jlcpcb.py` now corrects each part's rotation for JLC's own footprint (`ROT_CORRECTION`, checked against EasyEDA's footprint for every LCSC code on 2026-12-01: 180° for Q1, D4/D5, U3, U4/U5, PWR1 and MODE, 90° for U2) and stops if the board uses an LCSC code that isn't listed. Still look over JLC's placement preview when ordering, U2 especially: the 90° direction assumes JLC turns parts counter-clockwise, as KiCad does.
+  - EasyEDA footprint data, for checking a new part: `https://easyeda.com/api/products/<LCSC>/components?version=6.5.42`. It needs a browser User-Agent. Pads are the `PAD~` lines in `dataStr.shape`, in units of 10 mil, relative to `dataStr.head` x/y.
+- **Extended parts:** nine BOM lines are extended at JLCPCB and each adds a loading fee (D4/D5, F1, HVAC/TSTAT, MODE, U1, U2, U4/U5, USB-C1; D3, U3 and R19 are preferred, no fee). All 28 lines were in stock on 2026-12-01; recheck with `hardware/tools/jlc_stock.py`.
 - **J1:** it is marked DNP, so it stays out of the BOM and placement file. Check that it does.
 
 ## 3. When the 0.3.0 boards arrive

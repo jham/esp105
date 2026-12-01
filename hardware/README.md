@@ -3,10 +3,11 @@
 A small board that plugs into the CN105 port of a Mitsubishi mini-split, is powered by it, and talks
 to it over its 5 V serial port using an ESP32-C6 module (Wi-Fi or Thread, chosen in firmware).
 
-**Design state:** version 0.6.0 (set 2026-12-01, tag `v0.6.0`), schematic and board complete,
+**Design state:** version 0.6.1 (set 2026-12-01, tag `v0.6.1`), schematic and board complete,
 not yet ordered (see the title block, the `ESP105 v…` silkscreen, and [ORDER_LOG.md](ORDER_LOG.md)
-for what has been built; the latest boards made are 0.3.0). 0.6.0 corrects the JST PA header
-footprint and widens the board to fit it, see
+for what has been built; the latest boards made are 0.3.0). 0.6.1 is 0.6.0 with rotation
+corrections in the JLCPCB placement file ([Changes from 0.6.0 to 0.6.1](#changes-from-060-to-061));
+0.6.0 corrected the JST PA header footprint and widened the board to fit it, see
 [Changes from 0.5.0 to 0.6.0](#changes-from-050-to-060); the circuit is the one 0.5.0 introduced
 ([Changes from 0.4.0 to 0.5.0](#changes-from-040-to-050)): a second CN105 port (TSTAT) for an MHK2
 thermostat, a 5-pin JST PA header for the heat pump again, TXU0202 level translators on both ports,
@@ -205,7 +206,10 @@ field on every part. The BOM's Comment column is the LCSC code, so JLC's matcher
 part with a similarly named one. Mounting holes are skipped. Through-hole parts are reported at the
 centre of their pin pattern, which is what JLC's preview expects (the 0.2.0 CN105 header needed
 this, and so do the JST PA headers HVAC and TSTAT from 0.5.0; the Grove socket on 0.3.0 and 0.4.0
-is SMD).
+is SMD). Rotations are corrected per part for JLC's own footprints: `ROT_CORRECTION` in
+`tools/export_jlcpcb.py` lists every LCSC code on the board with the angle its JLC (EasyEDA)
+footprint is turned from ours, and the export stops if the board uses a code that isn't listed, so
+a new part has to be checked against JLC's footprint before it can be ordered.
 
 ```bash
 python3 tools/jlc_stock.py production/cn105-bom-jlcpcb.csv
@@ -254,6 +258,28 @@ USB power alone HVAC pin 5 reads about 0 V; check it once the heat pump is conne
    battery powered or you use a USB isolator. USB ties the heat pump's control ground to the
    PC's earth through this board, and the two are not guaranteed to agree. Flash on the bench,
    then install; use OTA afterwards.
+
+## Changes from 0.6.0 to 0.6.1
+
+Set on 2026-12-01 (tag `v0.6.1`); not ordered yet. The schematic and board are those of 0.6.0
+apart from the title block; only the JLCPCB placement file changes.
+
+- **Rotation corrections in the placement file.** JLC places each part with its own footprint from
+  the JLCEDA/EasyEDA official library, and for some parts that footprint's zero orientation differs
+  from KiCad's; on the 0.3.0 order JLC's engineers corrected those parts by hand. Every LCSC part on
+  the board was compared pad by pad with its EasyEDA footprint (fetched 2026-12-01). Turned 180°:
+  Q1 (AO3401A, C15127), D4/D5 (ESD5V0AP, C5199224), U3 (SRV05-4, C85364), U4/U5 (TXU0202, C5186957),
+  PWR1 (KENTO green LED, C2297) and MODE (XL-1615RGBC, C965840). Turned 90°: U2 (AP2112K-3.3,
+  C51118), whose JLC footprint has pins 1–3 along the bottom where ours has them down the left side.
+  The other 20 parts match. `tools/export_jlcpcb.py` subtracts these angles (`ROT_CORRECTION`) and
+  refuses to export a part it has no entry for. Placing JLC's footprints at the new rotations puts
+  every JLC pad on the board's pad of the same number, within 0.4 mm (D3's longer SMA pads) and
+  0.2 mm for everything else.
+- **Footprint origins checked** at the same time: JLC's origins match the placement point of every
+  part (our origin for SMD parts, the centre of the pin pattern for the HVAC and TSTAT headers)
+  within 0.07 mm, so no offsets are needed.
+- **Checks:** ERC 0; DRC 0 errors, 0 unconnected, schematic parity clean; the same 12
+  `silk_edge_clearance` warnings as 0.6.0. The BOM is unchanged.
 
 ## Changes from 0.5.0 to 0.6.0
 

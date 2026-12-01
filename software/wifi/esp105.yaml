@@ -14,13 +14,16 @@ substitutions:
   name: esp105
   friendly_name: ESP105
   board_version: "0.3.0"
-  firmware_version: "0.2.0"
+  firmware_version: "0.2.1"
   # Brightness of HEAT/COOL when the unit is in that mode but not running (0-1, gamma corrected)
   led_dim: "0.3"
 
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
+  # One firmware for every indoor unit: the last three bytes of the MAC make each board's name
+  # unique, e.g. esp105-280d18 and "ESP105 280d18". Rename the device in Home Assistant.
+  name_add_mac_suffix: true
   comment: "Mitsubishi CN105 adapter, board ${board_version}"
   min_version: 2025.11.0
   project:

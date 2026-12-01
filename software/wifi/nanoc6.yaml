@@ -23,6 +23,10 @@ substitutions:
 packages:
   esp105: !include esp105.yaml
 
+esphome:
+  # Only one test board, so keep the plain esp105-nanoc6 name.
+  name_add_mac_suffix: false
+
 esp32:
   flash_size: 4MB
 

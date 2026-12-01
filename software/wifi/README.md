@@ -134,10 +134,14 @@ python3 -m venv .venv
 6. Unplug USB, connect the Grove cable to the heat pump, and Home Assistant should discover the
    device. Adopt it with the API key from `secrets.yaml`.
 
-Later updates go over the network:
+Every board runs the same firmware, so the device name ends in the last six hex digits of the
+board's MAC address, for example `esp105-280d18`. The boot log prints it, and the board answers at
+`esp105-280d18.local`. Give each one a room name in Home Assistant.
+
+Later updates go over the network, one board at a time:
 
 ```bash
-.venv/bin/esphome run esp105.yaml --device esp105.local
+.venv/bin/esphome run esp105.yaml --device esp105-280d18.local
 ```
 
 ## Testing without a heat pump
@@ -156,7 +160,7 @@ What differs from the esp105 build:
 | PWR LED | Green, GPIO23 | Blue, GPIO7 |
 | HEAT / COOL LEDs | Red GPIO22, blue GPIO21 | The RGB LED: red for HEAT, blue for COOL, purple for both dim |
 | BOOT button | GPIO9 | GPIO9, the button on the NanoC6 |
-| Device name | `esp105` | `esp105-nanoc6`, so it never clashes with a real board |
+| Device name | `esp105-` plus the MAC suffix | `esp105-nanoc6`, so it never clashes with a real board |
 
 **Never plug the NanoC6's Grove port into a heat pump.** Its pins are 3.3 V with no level
 shifting, and the CN105 port carries 5 V signals and 12 V. Leave the Grove port empty: the

@@ -82,14 +82,20 @@ board only listens to the CN105 component's traffic otherwise.
 | HEAT and COOL dim | AUTO mode with the unit idle. |
 | All off | Heat pump off, or the LEDs switched off. |
 
-The "Status LEDs" switch in Home Assistant turns all three off, for a unit in a bedroom. A short
-press of the BOOT button toggles the same switch on the board. The setting survives a reboot.
+The "LED brightness" slider (5–100 %) sets the full brightness of all three LEDs, including
+the PWR blink; the dim HEAT and COOL levels scale with it. The "Status LEDs" switch in Home
+Assistant turns all three off, for a unit in a bedroom. A short press of the BOOT button toggles
+the same switch on the board. Both settings survive a reboot, and each board keeps its own.
+
+For a bench check, the "LED test" switch (under Diagnostic) lights all three LEDs at the set
+brightness, whatever the heat pump is doing. It is always off after a reboot.
 
 **Console.** Logs go to the USB-C port through the module's built-in USB-Serial-JTAG, so nothing
 is ever printed on the heat pump's serial line.
 
-**Diagnostics.** Wi-Fi signal, uptime, module temperature, ESPHome version and IP address, plus
-Restart and Restart in safe mode buttons.
+**Diagnostics.** Firmware version (with the board version it was built for), Wi-Fi signal,
+uptime, module temperature, ESPHome version and IP address, plus Restart and Restart in safe
+mode buttons.
 
 ## First install
 

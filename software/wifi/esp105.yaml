@@ -14,8 +14,9 @@ substitutions:
   name: esp105
   friendly_name: ESP105
   board_version: "0.3.0"
-  firmware_version: "0.2.1"
-  # Brightness of HEAT/COOL when the unit is in that mode but not running (0-1, gamma corrected)
+  firmware_version: "0.2.2"
+  # Brightness of HEAT/COOL when the unit is in that mode but not running, as a fraction of the
+  # "LED brightness" setting (0-1, gamma corrected)
   led_dim: "0.3"
 
 esphome:
@@ -38,6 +39,7 @@ esphome:
       # the setpoint. This runs before Wi-Fi is up, so every client sees the right set of
       # entities; changing the unit restarts the board.
       - lambda: |-
+          id(firmware_version_text).publish_state("${firmware_version} (board ${board_version})");
           id(fahrenheit_at_boot) = id(use_fahrenheit).state;
           id(setpoint_f).set_internal(!id(fahrenheit_at_boot));
           id(boot_complete) = true;
@@ -277,6 +279,19 @@ switch:
       - script.execute: update_leds
     on_turn_off:
       - script.execute: update_leds
+  # Bench check: lights all three LEDs at the "LED brightness" setting, whatever the heat pump
+  # is doing and even with "Status LEDs" off. Always off after a reboot.
+  - platform: template
+    id: led_test
+    name: LED test
+    icon: mdi:led-variant-on
+    entity_category: diagnostic
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - script.execute: update_leds
+    on_turn_off:
+      - script.execute: update_leds
   # Unit for the temperature readouts and the setpoint control. Changing it restarts the
   # board so the web page and Home Assistant pick up the other setpoint control.
   - platform: template
@@ -310,6 +325,23 @@ number:
           auto call = id(hp).make_call();
           call.set_target_temperature(esp105::mitsubishi_f_to_c(x));
           call.perform();
+  # Full brightness of all three LEDs, including the PWR blink while Wi-Fi is down. Dim a unit in
+  # a bedroom here; the "Status LEDs" switch turns them off altogether.
+  - platform: template
+    id: led_brightness
+    name: LED brightness
+    icon: mdi:brightness-6
+    entity_category: config
+    unit_of_measurement: "%"
+    mode: slider
+    min_value: 5
+    max_value: 100
+    step: 5
+    initial_value: 100
+    restore_value: true
+    optimistic: true
+    on_value:
+      - script.execute: update_leds
 
 binary_sensor:
   # BOOT button: a short press toggles the status LEDs. Holding it through a reset still
@@ -348,6 +380,16 @@ script:
             call.perform();
           };
 
+          float full = id(led_brightness).state / 100.0f;
+          if (std::isnan(full) || full <= 0.0f || full > 1.0f) full = 1.0f;
+
+          if (id(led_test).state) {
+            set(id(led_pwr), full, "None");
+            set(id(led_heat), full, "None");
+            set(id(led_cool), full, "None");
+            return;
+          }
+
           if (!id(leds_enabled).state) {
             set(id(led_pwr), 0.0f, "None");
             set(id(led_heat), 0.0f, "None");
@@ -355,21 +397,26 @@ script:
             return;
           }
 
+          // The blink is a pulse effect, which sets its own brightness; cap it at the slider too.
+          for (auto *effect : id(led_pwr)->get_effects()) {
+            if (strcmp(effect->get_name().c_str(), "Blink") == 0)
+              static_cast<light::PulseLightEffect *>(effect)->set_min_max_brightness(0.0f, full);
+          }
           if (wifi::global_wifi_component->is_connected()) {
-            set(id(led_pwr), 1.0f, "None");
+            set(id(led_pwr), full, "None");
           } else {
-            set(id(led_pwr), 1.0f, "Blink");
+            set(id(led_pwr), full, "Blink");
           }
 
-          const float dim = ${led_dim};
+          const float dim = ${led_dim} * full;
           float heat = 0.0f, cool = 0.0f;
           switch (id(hp).action) {
             case climate::CLIMATE_ACTION_HEATING:
-              heat = 1.0f;
+              heat = full;
               break;
             case climate::CLIMATE_ACTION_COOLING:
             case climate::CLIMATE_ACTION_DRYING:
-              cool = 1.0f;
+              cool = full;
               break;
             default:
               break;
@@ -449,6 +496,12 @@ text_sensor:
     name: Room temperature
     icon: mdi:home-thermometer
     update_interval: never   # set by the update_temperatures script
+  - platform: template
+    id: firmware_version_text
+    name: Firmware version
+    icon: mdi:tag-outline
+    entity_category: diagnostic
+    update_interval: never   # published once at boot
   - platform: version
     name: ESPHome version
     hide_timestamp: true

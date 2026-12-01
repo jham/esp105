@@ -34,10 +34,13 @@ write("JST_PA_B05B-PASK_1x05_P2.00mm_Vertical", [
     box(4.0, -0.45, 6.2, 10.4, 3.7, 1.6, BLACK),          # plug cavity at the top
 ])
 
-# JST PA S05B-PASK-2 side entry: housing 12 x 8.2 x 6.5 mm, back face at y=-1.0, opening at y=+7.2
+# JST PA S05B-PASK-2 side entry: housing 12 x 7.7 x 6.5 mm from y=+0.5 to the front face at y=+8.2,
+# plus two 1.0 mm support legs along the outer edges back to y=-3.5 (JST ePA-F: 6.1 / 8.2 / 11.7)
 write("JST_PA_S05B-PASK-2_1x05_P2.00mm_Horizontal", [
-    box(4.0, 3.1, 0, 12.0, 8.2, 6.5, WHITE),
-    box(4.0, 6.3, 1.4, 10.4, 1.9, 3.7, BLACK),           # plug opening on the front face
+    box(4.0, 4.35, 0, 12.0, 7.7, 6.5, WHITE),
+    box(-1.5, -1.5, 0, 1.0, 4.0, 1.5, WHITE),            # support leg, pin-1 end
+    box(9.5, -1.5, 0, 1.0, 4.0, 1.5, WHITE),             # support leg, pin-5 end
+    box(4.0, 7.3, 1.4, 10.4, 1.9, 3.7, BLACK),           # plug opening on the front face
 ])
 
 # Grove / HY2.0-4P right-angle SMD socket (ZX-HY2.0-4PWT): housing 12 x 7.8 x 5.2 mm, back wall at y=-2.35, opening at y=5.45

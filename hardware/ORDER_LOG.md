@@ -22,9 +22,13 @@ numbers are deliberately not recorded here; this repository is public.
 - To verify on arrival: the Grove cable's black wire lands on socket pin 1 (marked "1"); the
   USB-C sits on its pads (first order with the corrected origin).
 
-## 0.2.0 — 2026-11-23
+## 0.2.0 — 2026-11-23 (cancelled)
 
 - Tag `v0.2`, commit 1176abf. Ordered from JLCPCB on 2026-11-23.
+- **Cancelled** (noted 2026-11-30): this order was cancelled because of a problem with the CN105
+  connector. Our side-entry JST PA footprint drew the S05B-PASK-2 1 mm too short at the front and
+  left out its two support legs, which reach 3.5 mm behind the pin row (see JLCPCB's preview of
+  C489718); the library footprint was corrected on 2026-11-30. No boards were built.
 - Fab: 2 layers, 1.6 mm, 41.8 × 37.6 mm. Assembly: Economic, top side, 24 BOM lines / 33 parts.
 - Changes since 0.1.0: module changed to ESP32-C6-WROOM-1-N8 (Economic-eligible, 8 MB) and the
   board re-laid out around it (antenna overhanging the top edge, both connectors on the bottom
@@ -38,9 +42,13 @@ numbers are deliberately not recorded here; this repository is public.
   pins at the ends of the pads. Check the boards on arrival; the 0.2.0 order may still be
   correctable through JLC support.
 
-## 0.1.0 — 2026-11-21
+## 0.1.0 — 2026-11-21 (cancelled)
 
 - Tag `v0.1`, commit 138649b. Ordered from JLCPCB on 2026-11-21.
+- **Cancelled** (noted 2026-11-30): this order was cancelled because of a problem with the CN105
+  connector. Our side-entry JST PA footprint drew the S05B-PASK-2 1 mm too short at the front and
+  left out its two support legs, which reach 3.5 mm behind the pin row (see JLCPCB's preview of
+  C489718); the library footprint was corrected on 2026-11-30. No boards were built.
 - Fab: 2 layers, 1.6 mm, 48 × 30 mm. Assembly: Standard (every ESP32-C6-MINI-1 variant is
   Standard-only at JLCPCB), top side, 24 BOM lines / 33 parts.
 - Design: ESP32-C6-MINI-1-H8, side-entry JST PA CN105 header, HRO USB-C, AP2112K 3.3 V regulator,

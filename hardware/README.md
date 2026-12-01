@@ -3,12 +3,14 @@
 A small board that plugs into the CN105 port of a Mitsubishi mini-split, is powered by it, and talks
 to it over its 5 V serial port using an ESP32-C6 module (Wi-Fi or Thread, chosen in firmware).
 
-**Design state:** version 0.5.0 (set 2026-11-29, tag `v0.5.0`), schematic and board complete,
+**Design state:** version 0.6.0 (set 2026-12-01, tag `v0.6.0`), schematic and board complete,
 not yet ordered (see the title block, the `ESP105 v…` silkscreen, and [ORDER_LOG.md](ORDER_LOG.md)
-for what has been built; the latest boards made are 0.3.0). What changed since 0.4.0 is under
-[Changes from 0.4.0 to 0.5.0](#changes-from-040-to-050): a second CN105 port (TSTAT) for an MHK2
+for what has been built; the latest boards made are 0.3.0). 0.6.0 corrects the JST PA header
+footprint and widens the board to fit it, see
+[Changes from 0.5.0 to 0.6.0](#changes-from-050-to-060); the circuit is the one 0.5.0 introduced
+([Changes from 0.4.0 to 0.5.0](#changes-from-040-to-050)): a second CN105 port (TSTAT) for an MHK2
 thermostat, a 5-pin JST PA header for the heat pump again, TXU0202 level translators on both ports,
-an RGB status LED and moved UART pins. ERC 0; DRC 0 errors with schematic parity. Board 41.8 × 37.6 mm
+an RGB status LED and moved UART pins. ERC 0; DRC 0 errors with schematic parity. Board 46.0 × 37.6 mm
 with 3 mm rounded corners, 2 layers, ESP32-C6-WROOM-1-N8 with its antenna overhanging the top edge,
 the heat pump header (HVAC) on the right edge, the thermostat header (TSTAT) on the left edge,
 USB-C on the bottom edge, four M2.5 holes. The
@@ -24,7 +26,7 @@ tagged when it is set, whether or not it has been ordered.
 |---|---|
 | `cn105.kicad_pro` | The project. Double-click this to open KiCad. Contains JLCPCB-friendly design rules and two net classes (Default 0.25 mm tracks, Power 0.5 mm). |
 | `cn105.kicad_sch` | The schematic. Complete, ERC 0. Its title block carries the board version and date. |
-| `cn105.kicad_pcb` | The board: 41.8 × 37.6 mm, 2 layers, fully routed, GND pours on both layers. DRC 0 errors. Its title block rev/date feed the `ESP105 v${REVISION}` and `${ISSUE_DATE}` silkscreen texts on the back. |
+| `cn105.kicad_pcb` | The board: 46.0 × 37.6 mm, 2 layers, fully routed, GND pours on both layers. DRC 0 errors. Its title block rev/date feed the `ESP105 v${REVISION}` and `${ISSUE_DATE}` silkscreen texts on the back. |
 | `cn105.kicad_sym`, `sym-lib-table` | Project symbol library: the ESP32-C6-WROOM-1 symbol (KiCad 10 does not ship one), derived from the MINI-1 symbol with the WROOM pin numbers, and the TXU0202 level translator (also missing from KiCad 10). |
 | `cn105.pretty/`, `fp-lib-table` | Project footprint library: the Grove HY2.0-4P right-angle SMD socket (drawn from the Megastar ZX-HY2.0-4PWT drawing), Espressif's official ESP32-C6-WROOM-1 footprint, project copies of the HRO USB-C and TS-1187A switch footprints with working 3D models, and footprints for the TS-1088 switch and the XL-1615RGBC RGB LED (the LED has no 3D model). The JST PA header footprints (CN105 header through 0.2.0) and the ESP32-C6-MINI-1 footprint from 0.1.0 are kept for reference. Don't delete `fp-lib-table`. |
 | `cn105.3dshapes/` | 3D models not shipped with KiCad: Espressif's `ESP32-C6-WROOM-1.step` (and the 0.1.0 `ESP32-C6-MINI-1.step`) and plain-box placeholders for the Grove socket and the JST PA headers (from `tools/models.py`). The USB-C uses KiCad's GCT USB4105 model and the switches KiCad's Alps SKRK model, both near-identical parts. |
@@ -149,8 +151,8 @@ for no metal, including the enclosure, within about 15 mm of that end.
 (C8/C10 for U5) against U4's VCCB/VCCA pins; C2/C3 at U2; C1, C4 and C7 are relaxed. D3 goes next to HVAC with a
 short ground return. D1 and R10 can sit anywhere on their nets. The USB D+/D- pair runs side by
 side; a via or two and a few millimetres of length mismatch are fine at USB full speed. Each
-connector's opening is at its board edge: HVAC flush with the right edge, TSTAT 0.15 mm past the
-left edge, and the USB-C shell 0.10 mm past the bottom edge (its origin is JLCPCB's reference point
+connector's opening is at its board edge: HVAC and TSTAT flush with the right and left edges, and
+the USB-C shell 0.10 mm past the bottom edge (its origin is JLCPCB's reference point
 for the part, 1.57 mm behind the shell centre, and the shell front is 5.22 mm from it). The two JST
 PA footprints share a bottom line, so keep them aligned if either moves. (0.3.0 and 0.4.0 had the
 Grove socket on the bottom edge instead.)
@@ -163,9 +165,9 @@ socket and the USB-C both had this before 2026-11-23. Check a new footprint agai
 the origin, units of 10 mil) before trusting the placement preview.
 
 **Checks.** `Inspect → Design Rules Checker` with schematic parity on. Expect 0 errors, 0
-unconnected, eleven `silk_edge_clearance` warnings where the outlines of USB-C1, the module's
-antenna, HVAC, TSTAT and J1 (on the back) cross the board edge, and one `lib_footprint_mismatch` for
-U5, whose pin-1 marker was moved to clear the TSTAT label. A "thermal relief connection incomplete" error means a GND pad is boxed in by
+unconnected, twelve `silk_edge_clearance` warnings where the outlines of USB-C1, the module's
+antenna, HVAC, TSTAT and J1 (on the back) cross the board edge, plus D3's reference at the bottom
+edge. A "thermal relief connection incomplete" error means a GND pad is boxed in by
 tracks: draw a short GND track from the pad to the nearest GND via. From the shell:
 
 ```bash
@@ -252,6 +254,49 @@ USB power alone HVAC pin 5 reads about 0 V; check it once the heat pump is conne
    battery powered or you use a USB isolator. USB ties the heat pump's control ground to the
    PC's earth through this board, and the two are not guaranteed to agree. Flash on the bench,
    then install; use OTA afterwards.
+
+## Changes from 0.5.0 to 0.6.0
+
+Set on 2026-12-01 (tag `v0.6.0`); not ordered yet. This version fixes the JST PA header footprint
+and the layout around it.
+
+### Circuit
+
+- **No changes.** The schematic, parts, LCSC numbers, nets and GPIO assignments are those of 0.5.0,
+  so firmware written for 0.5.0 runs on 0.6.0 unchanged, and the BOM is the same.
+
+### Layout
+
+- **JST PA header footprint corrected** (`cn105:JST_PA_S05B-PASK-2_1x05_P2.00mm_Horizontal`, used
+  by HVAC and TSTAT). The old footprint drew the S05B-PASK-2 1 mm too short at the front and left
+  out its two support legs. It now follows JST's ePA-F drawing (6.1 / 8.2 / 11.7 mm from the front
+  face) and JLCPCB's EasyEDA footprint for C489718: the front face is 8.2 mm in front of the pin
+  row (was 7.2 mm), the body's back is 0.5 mm in front of it, and two 1.0 mm legs along the outer
+  edges reach 3.5 mm behind it. The courtyard, fab and silkscreen outlines follow the body and
+  legs, with the courtyard notched between the legs behind the pin row; pads and boss holes are
+  unchanged. The silkscreen "1" now sits 1.6 mm behind pin 1, between the legs. The placeholder
+  3D model matches. The same footprint error is why the 0.1.0 and 0.2.0 orders were cancelled
+  (see [ORDER_LOG.md](ORDER_LOG.md)).
+- **Outline:** widened by 2.1 mm on each side to 46.0 × 37.6 mm (x 103.9–149.9), still with 3 mm
+  rounded corners and 2 layers. The module stays centred with its antenna over the top edge. The
+  four M2.5 holes moved out 2.1 mm with the sides.
+- **Connectors:** HVAC moved 1.15 mm right and TSTAT 1.0 mm left, so both front faces are now flush
+  with their edges (TSTAT was 0.15 mm past the left edge on 0.5.0). Their footprints are still
+  aligned at the bottom (y 137.46). USB-C moved 1.6 mm right, its face still 0.10 mm past the
+  bottom edge. J1 (on the back, not fitted) moved 2.2 mm right with the edge.
+- **Placement:** the power parts moved right with the USB-C: Q1 2.2 mm, D1, F1 and R10 1.6 mm;
+  D3 is now vertical at (135.0, 139.5), 2 mm lower, and R18 moved 2 mm up. R4 and R5 moved
+  2.25 mm right. On the HVAC side D4, R2 and R13 moved 1.95 mm right and 0.7 mm down, and R20 moved
+  to (139.4, 127.2); on the TSTAT side D5, R15, R17 and R21 moved 1.5 mm left. RESET moved 0.5 mm
+  left, BOOT and R12 1 mm right.
+- **Routing:** 307 track segments and 42 vias (31 of them GND stitching), against 308 and 45 (34)
+  on 0.5.0. Design rules unchanged (0.15 mm clearance).
+- **Silkscreen:** U5 is back to the library footprint, so its pin-1 marker is where the library
+  puts it (0.5.0 had moved it 0.7 mm right); with TSTAT further left it no longer touches the
+  TSTAT label, and DRC no longer reports a library difference.
+- **Checks:** ERC 0; DRC 0 errors, 0 unconnected, schematic parity clean. The remaining warnings
+  are 12 `silk_edge_clearance`: the outlines of USB-C1, U1's antenna, HVAC, TSTAT and J1 crossing
+  the board edge, and D3's reference at the bottom edge.
 
 ## Changes from 0.4.0 to 0.5.0
 

@@ -7,6 +7,26 @@ tagged when it is set, so a version can appear here more than once (a repeat ord
 for any entry can be regenerated from its commit with `sh tools/export_jlcpcb.sh`. JLCPCB order
 numbers are deliberately not recorded here; this repository is public.
 
+## 0.6.1 — 2026-12-01
+
+- Tag `v0.6.1`, commit see tag. Ordered from JLCPCB on 2026-12-01.
+- Fab: 2 layers, 1.6 mm, 46.0 × 37.6 mm, green, lead-free HASL. Assembly: Economic, top side,
+  28 BOM lines / 47 parts, 15 boards.
+- Changes since 0.3.0 (0.4.0, 0.5.0 and 0.6.0 were never ordered; see the README's sections from
+  "Changes from 0.3.0 to 0.4.0" to "Changes from 0.6.0 to 0.6.1"): R13, D4 and F1 protection on
+  the heat pump side; a second CN105 port (TSTAT) for an MHK2 thermostat; 5-pin JST PA headers
+  (S05B-PASK-2, corrected footprint with support legs) instead of the Grove socket, for a straight
+  CN105-to-CN105 cable; TXU0202 level translators on both ports; one RGB status LED (MODE) instead
+  of HEAT and COOL; heat pump UART moved to GPIO19/18 and J1 to GPIO21/20; board widened to
+  46.0 mm with 3 mm rounded corners; first order whose placement file carries JLC rotation
+  corrections (`ROT_CORRECTION` in `tools/export_jlcpcb.py`). JLC's placement preview showed
+  every part correctly rotated, U2's 90° correction included, so no parts were turned by hand.
+- Extended parts: D4/D5, F1, HVAC/TSTAT, MODE, U1, U2, U4/U5, USB-C1; preferred (no fee): D3, U3,
+  R19.
+- To verify on arrival: HVAC and TSTAT seat fully, with their support legs, and their faces sit
+  flush with the board edges; the RGB LED's green and blue match the firmware (swap in firmware if
+  not); firmware needs the 0.5.0+ pins before it runs on these boards.
+
 ## 0.3.0 — 2026-11-23
 
 - Tag `v0.3.0`, commit see tag. Ordered from JLCPCB on 2026-11-23.

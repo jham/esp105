@@ -1,0 +1,5 @@
+# Local Python environment for build123d (see README.md)
+/.venv/
+__pycache__/
+# Board STEP exports for check_fit.py / render.py (large, regenerated from the board)
+/board*.step

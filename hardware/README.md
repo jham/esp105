@@ -34,6 +34,7 @@ tagged when it is set, whether or not it has been ordered.
 | `BOM.csv` | Human-readable parts list with LCSC numbers and the reason for each part. The JLCPCB-format BOM is generated, see below. |
 | `cn105-board-3d.png` | Render of the board, regenerated with `kicad-cli pcb render` after board changes. |
 | `ORDER_LOG.md` | One entry per board order: version, date, tag, fab and assembly options, what changed. |
+| `case/` | A mounting base for boards 0.6.0/0.6.1, with standoffs on the four holes, to print at JLC3DP in MJF PA12 nylon. See `case/README.md`. |
 | `tools/` | `export_jlcpcb.sh` (+ `export_jlcpcb.py`) writes the JLCPCB order files into `production/`; `set_version.py` records a board version and date in both title blocks; `jlc_stock.py` checks a JLCPCB BOM for stock and Standard-only parts; `silk_values.py` switches footprints to print their Value on the silkscreen. `gen.py`, `ksym.py`, `place.py`, `fp.py`, `models.py`, `module_fp.py` generated the original 0.1.0 starter files and **overwrite everything**; see the last section. |
 
 ## How the circuit works (read this with the schematic open)
